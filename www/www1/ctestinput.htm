@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>ctestinput</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="ctestinput">ctestinput</H1>
+Create an input dataset of a Cartesian mesh 
+<H2>Command Line Arguments</H2>
+<DL>
+<DT><B>-</B> <DD> dims - Set the number of dimensions. 2 by default
+
+<DT><B>-</B> <DD> sizes n1 ... - Set the size of the mesh. Must come after <tt>--dims n
+</tt>
+<DT><B>-</B> <DD> fortran-order - Use Fortran order (leftmost index varies fastest) for mesh
+
+<DT><B>-</B> <DD> coord-tuple - The output in in tuples. Default is by index (see notes)
+
+<DT><B>-</B> <DD> fname filename - File name for output. mesh.bin by default
+</DL>
+<P>
+<H2>Notes</H2>
+This writes a file containing integers, representing the coordinates of
+each element of a Cartesian mesh. This is intended to be used as the input
+file to <tt>meshio</tt>. The integer values make it easy to confirm that <tt>meshio</tt> is
+correctly using parallel I/O to read the file. By default, it writes just
+the index value of each entry, considered as a one-dimentional array.
+If <tt>--coord-tuple</tt> is given, each entry is written with a tuple of
+values for the index in each dimension.
+<P><B>Location:</B>ctestinput.c<P>
+</BODY></HTML>

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescCvarSet</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescCvarSet">BENV_HwdescCvarSet</H1>
+Set control variables for hwdesc info routines 
+<H2>Synopsis</H2>
+<PRE>
+void BENV_HwdescCvarSet(const char *name, int value)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>name </B> <DD> Name of cvar (valid are ppn, debug, sockets)
+
+<DT><B>value </B> <DD> Value for cvar
+</DL>
+<P>
+<H2>Valid Cvar Names</H2>
+<DL>
+<DT><B>ppn </B> <DD> Processes per node
+
+<DT><B>sockets </B> <DD> Sockets (packages) per node
+
+<DT><B>numa </B> <DD> NUMA regions per socket
+
+<DT><B>from_cvar </B> <DD> Create <tt>hwdescCtx_t</tt> from other cvar information
+
+<DT><B>addnodename </B> <DD> Add the node name when generating output
+</DL>
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

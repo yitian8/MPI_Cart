@@ -1,0 +1,28 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_GetSizesMultDelta</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_GetSizesMultDelta">BENV_GetSizesMultDelta</H1>
+Return an array with an geometric progression of values Input Parameters: + start - First element in the progression . end - Last element. Actual last value may be less than <tt>end</tt> depending on the value of <tt>stride</tt> . factor - Values are <tt>start</tt>, <tt>start</tt>*<tt>factor</tt>, <tt>start</tt>*<tt>factor</tt>*<tt>factor</tt>, ... , with additional values given by delta (see below) . delta - Add values that are separated by <tt>delta</tt> (see below) - ndelta - Number of values to add around each value (see below) 
+<H2>Synopsis</H2>
+<PRE>
+int *BENV_GetSizesMultDelta(int start, int end, double factor, int delta,
+                          int ndelta, int *nsizes)
+</PRE>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>nsizes </B> <DD> Number of values in the returned array
+</DL>
+<P>
+<H2>Return Value</H2>
+Pointer to an array, allocated with <tt>malloc</tt>, containing the integers
+On error, <tt>nsizes == -1</tt> and the return value is <tt>NULL</tt>.
+The user should <tt>free(ptr)</tt> where <tt>ptr</tt> is the value returned by this routine.
+<P>
+The values returned are <tt>start</tt>, <tt>start</tt> + <tt>delta</tt>, <tt>start</tt> + 2*<tt>delta</tt>, ...,
+<tt>start</tt> + <tt>ndelta</tt>*<tt>delta</tt>, <tt>start</tt>*<tt>factor</tt> - <tt>ndelta</tt>*<tt>delta</tt>, <tt>start</tt>*<tt>factor</tt> - (<tt>ndelta</tt>-1)*<tt>delta</tt>, ..., <tt>start</tt>*<tt>factor</tt>, <tt>start</tt>*<tt>factor</tt> + <tt>delta</tt>, ..., <tt>start</tt>*<tt>factor</tt> + <tt>ndelta</tt>*<tt>delta</tt>, <tt>start</tt>*<tt>factor</tt>*<tt>factor</tt> - <tt>ndelta</tt>*<tt>delta</tt>, ... . That is create the geometric series with <tt>start</tt> and <tt>factor</tt> up to <tt>end</tt>, and then add 2*<tt>ndelta</tt> elements, separated arithmetically arouncd each of those points.
+<P><B>Location:</B>getsizes.c<P>
+</BODY></HTML>

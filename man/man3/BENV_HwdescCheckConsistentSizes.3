@@ -1,0 +1,75 @@
+.TH BENV_HwdescCheckConsistentSizes 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescCheckConsistentSizes \-  Check whether the number of processes in the objects at each level are the same 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescCheckConsistentSizes(hwdescCtx_t *hwc, int hwlevel, int *nvalid)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B hwc 
+- hwdescCtx_t pointer
+.PD 1
+
+.SH OUTPUT PARMAETER
+.PD 0
+.TP
+.B nvalid 
+- Pointer to int giving the number of valid levels. See below
+.PD 1
+
+.SH NOTES
+This routine checks that all of the processes in the top level of 
+.I hw
+(i.e.,
+.I hw[0].comm
+) have the same number of processes in the elements of 
+.I hw
+at
+each level. I.e., that all processes have the same size for the communciators
+in 
+.I hw[i].comm
+\&.
+The routine returns in 
+.I nvalid
+the number of valid levels.
+For example, if 
+.I hw[0].comm
+is 
+.I MPI_COMM_WORLD
+, and 
+.I hwlevel
+is 
+.I 3
+, with
+.I hw[0].comm
+being 
+.I MPI_COMM_WORLD
+, 
+.I hw[1].comm
+the communicator for the
+node, and 
+.I hw[2].comm
+being the communicator for the socket, this will
+return 
+.I 3
+in 
+.I nvalid
+if each node has the same number of sockets and each
+socket has the same number of processes. It will return 
+.I 2
+in 
+.I nvalid
+if
+each node has the same number of sockets but not the same number of processes.
+
+To perform a check on each node separately, simple pass that level of 
+.I hw
+as the first argument. I.e., if 
+.I hw[1]
+describes the node, pass 
+.I &hw[1]
+and 
+.I hwlevel-1
+as the first and second arguments.

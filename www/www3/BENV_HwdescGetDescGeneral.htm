@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescGetDescGeneral</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescGetDescGeneral">BENV_HwdescGetDescGeneral</H1>
+Create an hwdescCtx using a selected method 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescGetDescGeneral(MPI_Comm comm, int flags, hwdescParms_t *parms,
+                            hwdescCtx_t **hwc)
+</PRE>
+<H2>Input parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes
+
+<DT><B>flags </B> <DD> Flags that control which methods may be used to determine the
+output hardware description
+
+<DT><B>parms </B> <DD> </tt><tt>hwdescParms_t</tt> structure with optional values that some methods
+require
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>hwc </B> <DD> Pointer to hwdescCtx_t describing the hardware hierarchy
+</DL>
+<P>
+<H2>Notes</H2>
+This is a convenience routine that provides a single interface to
+different methods for creating an <tt>hwdescCtx_t</tt> hardware context.
+This routine is collective over <tt>MPI_COMM_WORLD</tt>.
+<P>
+These values from the <tt>parms</tt> argument are used.
+<DL>
+<DT><B>policy </B> <DD> Used only for <tt>BENV_HWDESC_USE_POLICY</tt> to provide the policy string.
+This is often determined from an enviroment variable.
+
+<DT><B>nobjs </B> <DD> Used to communicate some elements of the hardware that are needed
+to determine a decomposition when other methods are not available. The elements
+are
+
+<P>
+nobjs[0]: Number of nodes
+nobjs[1]: Number of sockets on a node
+nobjs[2]: Number of numa domains per socket
+<P>
+<P>
+The flag <tt>BENV_HWDESC_USE_DEBUG</tt> is a special case. If this is provided,
+then there is an additional check made. First, if the value of flag is
+exactly <tt>BENV_HWDESC_USE_DEBUG</tt>, then the debug method is used, using
+information passed in <tt>parms</tt>. Otherwise, the environment variable
+<tt>BENV_HWDESC_GET_DEBUG</tt> is checked. Only if that value is <tt>true</tt> or <tt>yes
+</tt>(independent of letter case) is the debug method used. This choice is made
+to enable debug testing that is turned on only when the environment variable
+is set.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

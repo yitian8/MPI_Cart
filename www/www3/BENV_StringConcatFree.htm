@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_StringConcatFree</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_StringConcatFree">BENV_StringConcatFree</H1>
+Concatenate two strings and return the result 
+<H2>Synopsis</H2>
+<PRE>
+const char *BENV_StringConcatFree(const char *s1, const char *s2)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>s1 </B> <DD> First string. May be the null string. If not null, must be null
+terminated.
+
+<DT><B>s2 </B> <DD> Second string. May be the null string. If not null, must be null
+terminated.
+</DL>
+<P>
+<H2>Return Value</H2>
+A null terminated string containting the concatenation of <tt>s1</tt> and <tt>s2</tt>.
+If <tt>s1</tt> and <tt>s2</tt> are both null, an empty string (a single null terminator)
+is returned. On error, a null is returned.
+<P>
+<H2>Notes</H2>
+<tt>s1</tt> and <tt>s2</tt> are freed with <tt>free</tt> if non-null.
+<P><B>Location:</B>mstring.c<P>
+</BODY></HTML>

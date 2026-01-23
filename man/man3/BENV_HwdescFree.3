@@ -1,0 +1,35 @@
+
+.TH BENV_HwdescFree 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescFree \-  Free the elements of an hwdesc structure 
+.SH SYNOPSIS
+.nf
+void BENV_HwdescFree(hwdesc_t *hw, int hwlevel, int freetop)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B hw 
+- The hwdesc structure.
+.PD 1
+.PD 0
+.TP
+.B hwlevel 
+- The number of valid levels in the hwdesc structure
+.PD 1
+.PD 0
+.TP
+.B freetop 
+- If true, free the communicator in the top (
+.I hw[0]
+) level
+.PD 1
+
+.SH NOTES
+This does not free the 
+.I hw
+array itself, as that may have been allocated
+in the program without 
+.I malloc
+\&.
+

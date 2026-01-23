@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescCheckConsistentSizes</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescCheckConsistentSizes">BENV_HwdescCheckConsistentSizes</H1>
+Check whether the number of processes in the objects at each level are the same 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescCheckConsistentSizes(hwdescCtx_t *hwc, int hwlevel, int *nvalid)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>hwc </B> <DD> hwdescCtx_t pointer
+</DL>
+<P>
+<H2>Output Parmaeter</H2>
+<DL>
+<DT><B>nvalid </B> <DD> Pointer to int giving the number of valid levels. See below
+</DL>
+<P>
+<H2>Notes</H2>
+This routine checks that all of the processes in the top level of <tt>hw</tt> (i.e.,
+<tt>hw[0].comm</tt>) have the same number of processes in the elements of <tt>hw</tt> at
+each level. I.e., that all processes have the same size for the communciators
+in <tt>hw[i].comm</tt>. The routine returns in <tt>nvalid</tt> the number of valid levels.
+For example, if <tt>hw[0].comm</tt> is <tt>MPI_COMM_WORLD</tt>, and <tt>hwlevel</tt> is <tt>3</tt>, with
+<tt>hw[0].comm</tt> being <tt>MPI_COMM_WORLD</tt>, <tt>hw[1].comm</tt> the communicator for the
+node, and <tt>hw[2].comm</tt> being the communicator for the socket, this will
+return <tt>3</tt> in <tt>nvalid</tt> if each node has the same number of sockets and each
+socket has the same number of processes. It will return <tt>2</tt> in <tt>nvalid</tt> if
+each node has the same number of sockets but not the same number of processes.
+<P>
+To perform a check on each node separately, simple pass that level of <tt>hw
+</tt>as the first argument. I.e., if <tt>hw[1]</tt> describes the node, pass <tt>&amp;hw[1]
+</tt>and <tt>hwlevel-1</tt> as the first and second arguments.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

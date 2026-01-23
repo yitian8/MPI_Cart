@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemAlloc</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemAlloc">BENV_MemAlloc</H1>
+Allocate memory for use with different devices 
+<H2>Synopsis</H2>
+<PRE>
+MemObj_t *BENV_MemAlloc(size_t n, MemObj_type t)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>n </B> <DD> Number of bytes to allocate
+
+<DT><B>t </B> <DD> Type of memory to allocate; e.g., normal (<tt>MEMOBJ_MALLOC</tt>), CUDA
+(<tt>MEMOBJ_CUDA</tt> for NVIDIA GPUs, on the current device), HIP
+(<tt>MEMOBJ_HIP</tt> for AMD GPUs, on the current device), or SYCL (<tt>MEMOBJ_SYCL
+</tt>for Intel GPUs, on the current device). Only available types are supported,
+selected by <tt>--enable-cuda</tt> etc. when benv is configured.
+</DL>
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

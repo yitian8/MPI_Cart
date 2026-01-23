@@ -1,0 +1,43 @@
+.TH BENV_ArgCheckEnoughArgs 3 "12/17/2025" " " ""
+.SH NAME
+BENV_ArgCheckEnoughArgs \-  Common check for enough commandline arguments 
+.SH SYNOPSIS
+.nf
+int BENV_ArgCheckEnoughArgs(int curarg, int argc, const char *argname,
+int needed, void (*printUsage)(FILE*))
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B curarg 
+- Index of current argument
+.PD 1
+.PD 0
+.TP
+.B argc 
+- Number of arguments
+.PD 1
+.PD 0
+.TP
+.B argname 
+- Value of 
+.I argv[curarg]
+
+.PD 1
+.PD 0
+.TP
+.B needed 
+- Number of 
+.B additional
+arguments needed
+.PD 1
+.PD 0
+.TP
+.B printUsage 
+- Pointer to routine to print usage information. May be null.
+.PD 1
+
+.SH RETURN VALUE
+Returns 0 if there are 
+.I needed
+more arguments, 1 otherwise.

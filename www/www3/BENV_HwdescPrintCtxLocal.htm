@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescPrintCtxLocal</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescPrintCtxLocal">BENV_HwdescPrintCtxLocal</H1>
+Print the elements of an hwdescCtx_t 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescPrintCtxLocal(FILE *fp, hwdescCtx_t *hwc, const char *prefix)
+</PRE>
+<H2>Input parameters</H2>
+<DL>
+<DT><B>fp </B> <DD> File pointer for output
+
+<DT><B>hwc </B> <DD> hwdescCtx_t pointer
+
+<DT><B>prefix </B> <DD> String to prefix each output line
+</DL>
+<P>
+<H2>Notes</H2>
+This is a local routine. Different processes should output to separate files.
+If <tt>stdout</tt> or <tt>stderr</tt> is used as the file pointer, output may be lost or
+interleaved. It is better to send output to a separate file for each process,
+or ensure output is serialized to a single file (and due to buffering in
+parallel runtime systems, this can be hard to accomplish for <tt>stdout</tt> or
+<tt>stderr</tt>).
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

@@ -1,0 +1,28 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescPrintCtx</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescPrintCtx">BENV_HwdescPrintCtx</H1>
+Print an Hwdesc context 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescPrintCtx(FILE *fp, hwdescCtx_t *hwc)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>fp </B> <DD> file point for output
+
+<DT><B>hwc </B> <DD> Hwdesc context (created with <tt>BENV_HwdescGetCtx</tt>)
+</DL>
+<P>
+Prints the hwdesc contained in the Hwdesc context. This routine is collective
+over all of the processes in the Hwdesc context (typically <tt>MPI_COMM_WORLD</tt>).
+<P>
+<H2>See Also</H2>
+
+<br>BENV_HwdescPrintAll
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

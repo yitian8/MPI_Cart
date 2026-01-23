@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_PrintIntList</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_PrintIntList">BENV_PrintIntList</H1>
+Print an array of values as a list 
+<H2>Synopsis</H2>
+<PRE>
+void BENV_PrintIntList(FILE *fp, int n, const int vals[], int withEOL)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>fp </B> <DD> FILE for output
+
+<DT><B>n  </B> <DD> Number of elements
+
+<DT><B>vals </B> <DD> Values
+
+<DT><B>withEOL </B> <DD> If true, print a newline after the values
+</DL>
+<P>
+<H2>Notes</H2>
+Prints a list as
+<PRE>
+   vals[0], vals[1], ... , vals[n-1]
+</PRE>
+
+<P><B>Location:</B>misc.c<P>
+</BODY></HTML>

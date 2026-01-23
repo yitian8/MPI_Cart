@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescPrintInfo</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescPrintInfo">BENV_HwdescPrintInfo</H1>
+Print information about the hardware on which the parallel program is running to the named file 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescPrintInfo(const char *mapname, hwdescCtx_t *hwc)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>mapname </B> <DD> file name for output
+
+<DT><B>hwc </B> <DD> Hwdesc context (created with <tt>BENV_HwdescGetCtx</tt>). May be null
+(see below)
+</DL>
+<P>
+<H2>Notes</H2>
+If <tt>hwc</tt> is null, then this routine will create a context internally
+using <tt>BENV_HwdescGetDescGeneral</tt> over <tt>MPI_COMM_WORLD</tt>, print it out, and free
+the created context.
+<P>
+<H2>See Also</H2>
+
+<br>BENV_HwdescPrintAll
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

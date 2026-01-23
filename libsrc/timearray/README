@@ -1,0 +1,6 @@
+This directory contains routines to provide common management of timing
+data, including outputting data in formats appropriate for various tools,
+including gnuplot and Excel.
+
+It is organized so that it can be used without MPI, while also providing
+a common set of routines for managing data collected in multiple processes.

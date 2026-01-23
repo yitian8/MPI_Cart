@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_DarrayFileType</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_DarrayFileType">BENV_DarrayFileType</H1>
+Create a filetype suitable for reading or writing a distributed mesh 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_DarrayFileType(MPI_Comm comm, int useDarray,
+                      int ndims, const int sizes[], const int psizes[],
+                      const int larraylen[], const int gindex[],
+                      MPI_Datatype basetype, MPI_Datatype *fileviewtype,
+                      MPI_Offset *disp)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator for processes for the mesh.
+
+<DT><B>useDarray </B> <DD> If true, use <tt>MPI_Type_create_darray</tt> to form the filetype
+
+<DT><B>ndims </B> <DD> Number of dimensions for the mesh
+
+<DT><B>sizes </B> <DD> Size of the full (global) mesh
+
+<DT><B>psizes </B> <DD> Number of processes in each dimension
+
+<DT><B>larraylen </B> <DD> Size of the local mesh (without any halo) on this process in
+each dimension
+
+<DT><B>gindex </B> <DD> Index (coordinates) of the upper left corner of the local mesh on this process with respect to the global mesh
+
+<DT><B>basetype </B> <DD> The base MPI datatype of an element of the mesh, e.g., <tt>MPI_INT</tt> or <tt>MPI_DOUBLE
+</tt>
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>filetypeview </B> <DD> MPI datatype for the part of the global mesh belonging to
+this process.
+
+<DT><B>disp </B> <DD> Displacement from beginning of global array in file to be used with
+filetypeview. May be 0 if the displacement is included within the type (as it
+is when <tt>useDarray</tt> is true)
+</DL>
+<P>
+<P><B>Location:</B>meshsup.c<P>
+</BODY></HTML>

@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescArgDebugDecomp</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescArgDebugDecomp">BENV_HwdescArgDebugDecomp</H1>
+Get arguments for debugging hwdesc usage 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescArgDebugDecomp(int argc, char **argv, int *argcnt,
+                            const char *prefix,
+                            int *nnobj, int nobjs[], int *forcedebug)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>argc </B> <DD> Argument count
+
+<DT><B>argv </B> <DD> Argument vector
+
+<DT><B>prefix </B> <DD> Arguments have this prefix; may be null. See below
+</DL>
+<P>
+<H2>Input/output Parameters</H2>
+<DL>
+<DT><B>argcnt </B> <DD> pointer to the index of the current argument. Will be updated
+if an hwdesc parameter is found by the number of values read, not counting
+the argument itself.
+
+<DT><B>nnobj </B> <DD> Number of valid entries in nobjs
+
+<DT><B>nobjs </B> <DD> Array of number of objects, for nodes, sockets, and numa regions.
+Values not specified by an argument are unchaged. Should be initialized to
+all ones before the first call.
+</DL>
+<P>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>forcedebug </B> <DD> True if <tt>BENV_HwdescGetDescGeneral</tt> should use the <tt>nobjs
+</tt>values rather than trying to determine the hardward configuration.
+</DL>
+<P>
+<H2>Return Values</H2>
+Returns 1 if an argument was found, 0 if not, and -1 on an error in the
+argument.
+<P>
+<H2>Notes</H2>
+The parameter names may be modified with <tt>BENV_HwdescArgConfig</tt>. If <tt>prefix
+</tt>is not null, then arguments <em>must</em> have the prefix in their name. E.g., if
+prefix is <tt>-hw</tt> and the default name are used, then the valid argument name
+is <tt>-hw-numnodes</tt>.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

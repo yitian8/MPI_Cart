@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_ArgCheckEnoughArgs</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_ArgCheckEnoughArgs">BENV_ArgCheckEnoughArgs</H1>
+Common check for enough commandline arguments 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_ArgCheckEnoughArgs(int curarg, int argc, const char *argname,
+                          int needed, void (*printUsage)(FILE*))
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>curarg </B> <DD> Index of current argument
+
+<DT><B>argc </B> <DD> Number of arguments
+
+<DT><B>argname </B> <DD> Value of <tt>argv[curarg]
+</tt>
+<DT><B>needed </B> <DD> Number of <em>additional</em> arguments needed
+
+<DT><B>printUsage </B> <DD> Pointer to routine to print usage information. May be null.
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 0 if there are <tt>needed</tt> more arguments, 1 otherwise.
+<P><B>Location:</B>misc.c<P>
+</BODY></HTML>

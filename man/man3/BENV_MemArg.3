@@ -1,0 +1,53 @@
+.TH BENV_MemArg 3 "12/9/2025" " " ""
+.SH NAME
+BENV_MemArg \-  Convenience routine to get memory type from command line 
+.SH SYNOPSIS
+.nf
+int BENV_MemArg(int argc, char **argv, int *argcnt, MemObj_type *mtype)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B argc 
+- Argument count
+.PD 1
+.PD 0
+.TP
+.B argv 
+- Argument vector. Typically, 
+.I argc
+and 
+.I argv
+are the values from
+.I main
+
+.PD 1
+
+.SH IN/OUT PARAMETERS
+.PD 0
+.TP
+.B argcnt 
+- Pointer to the index in 
+.I argv
+of the current argument. If
+an argument is recognized, this index is incremented.
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B mtype 
+- The requested memory type if found in the command line.
+.PD 1
+
+.SH NOTES
+The available memory types depend on how the benv package was configured.
+.I malloc
+is always available. Other options include 
+.I cuda
+, 
+.I HIP
+, and 
+.I scyl
+The command line option is 
+.I -memtype

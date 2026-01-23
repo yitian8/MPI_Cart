@@ -1,0 +1,40 @@
+.TH BENV_NtestArg 3 "1/10/2026" " " ""
+.SH NAME
+BENV_NtestArg \-  Handle any ntest parameters in argv 
+.SH SYNOPSIS
+.nf
+int BENV_NtestArg(int argc, char **argv, int *argcnt, ntestctx_t *ctx)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B argc 
+- Argument count
+.PD 1
+.PD 0
+.TP
+.B argv 
+- Argument vector
+.PD 1
+
+.SH INPUT/OUTPUT PARAMETERS
+.PD 0
+.TP
+.B argcnt 
+- pointer to the index of the current argument. Will be updated
+if an ntest parameter is found by the number of values read, not counting
+the argument itself.
+.PD 1
+.PD 0
+.TP
+.B ctx 
+- An ntestctx, created by 
+.I BENV_NtestInit
+\&.
+Values in this context may
+be updated.
+.PD 1
+
+.SH RETURN VALUE
+Returns 1 if an argument was found, 0 if not, and -1 on an error in the
+argument.

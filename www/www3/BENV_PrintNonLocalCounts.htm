@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_PrintNonLocalCounts</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_PrintNonLocalCounts">BENV_PrintNonLocalCounts</H1>
+Compute and print number of communications that are not within local communicators 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_PrintNonLocalCounts(FILE *fp, MPI_Comm comm,
+                           int nr, const int ranks[],
+                           int nlocal, MPI_Comm localcomms[])
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>fp </B> <DD> File pointer for output
++ comm - Communicator of communicating processes
+
+<DT><B>nr </B> <DD> Number of communicating process (number of entries in <tt>ranks</tt>)
+
+<DT><B>ranks </B> <DD> Ranks of processes that the calling process communicates with; ranks are in <tt>comm
+</tt>
+<DT><B>nlocal </B> <DD> Number of local communicators.
+
+<DT><B>localcomms </B> <DD> Communicators of local processes. These should be nested in the sense that the processes in <tt>localcomms[i+1]</tt> are also members of <tt>localcomms[i]
+</tt>
+</DL>
+<P>
+<H2>Notes</H2>
+Generates one line of output for each of <tt>localcomms</tt>.
+<P>
+Uses <tt>BENV_GetNonLocalCounts to determine the local and nonlocal counts of
+communicating processes. Note that the terms local and nonlocal are used as
+this is the expected use of this routine. However, there is no requirement
+that any of the communicators are local or non local. However, there is the
+nesting requirement that the processes in </tt>localcomms[0]<tt> are members of
+</tt>comm<tt> and that the processes in </tt>localcomms[i+1]<tt> are members of
+</tt>localcomms[i]<tt> for i=0, ..., </tt>nlocal-1<tt>.
+<P>
+Each row of the output gives the min/max/avg number of communicating processes
+for these for cases (for the ith </tt>localcomm<tt>):
+<PRE>
+  local to        notlocal to   notlocal to       notlocal to
+  localcomm[i]    localcomm[i]  localcomm[i]      localcomm[i]
+                                but local to      and not local to
+                                localcomm[i-1]    localcomm[i-1]
+</PRE>
+
+This helps indicate just how non-local the communication is for communication
+not within the local communicator.
+<P>
+This routine is collective over </tt>comm<tt>.
+<P>
+Seealso: BENV_GetNonLocalCounts
+<P><B>Location:</B>topometrics.c<P>
+</BODY></HTML>

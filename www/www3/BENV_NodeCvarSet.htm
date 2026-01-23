@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_NodeCvarSet</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_NodeCvarSet">BENV_NodeCvarSet</H1>
+Set debugging control variables for node info routines 
+<H2>Synopsis</H2>
+<PRE>
+void BENV_NodeCvarSet(const char *name, int value)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>name </B> <DD> Name of cvar (valid are ppn, debug, sockets)
+
+<DT><B>value </B> <DD> Value for cvar
+</DL>
+<P>
+<H2>Valid Cvar Names</H2>
+<DL>
+<DT><B>debug </B> <DD> If true, enable debugger
+
+<DT><B>ppn </B> <DD> Processes per node
+
+<DT><B>sockets </B> <DD> Sockets (packages) per node
+
+<DT><B>numa </B> <DD> NUMA regions per socket
+</DL>
+<P><B>Location:</B>nodeinfo.c<P>
+</BODY></HTML>

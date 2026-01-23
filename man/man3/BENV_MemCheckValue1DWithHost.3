@@ -1,0 +1,66 @@
+.TH BENV_MemCheckValue1DWithHost 3 "12/9/2025" " " ""
+.SH NAME
+BENV_MemCheckValue1DWithHost \-  Check the values of memory object for a 1D set on the host 
+.SH SYNOPSIS
+.nf
+int BENV_MemCheckValue1DWithHost(MemObj_t *mo, int gsize, int lstart,
+int loffset, int lsize,
+double startval, double incrval)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B mo 
+- Memory object to initialize
+.PD 1
+.PD 0
+.TP
+.B gsize 
+- size of the "global" 1D grid
+.PD 1
+.PD 0
+.TP
+.B lstart 
+- index in the global grid of the start of this 1D subgrid
+.PD 1
+.PD 0
+.TP
+.B loffset 
+- start of subcube to set within the local grid
+.PD 1
+.PD 0
+.TP
+.B lsize 
+- size of the "local" grid
+.PD 1
+.PD 0
+.TP
+.B startval 
+- initial value for grid
+.PD 1
+.PD 0
+.TP
+.B incrval 
+- increment each value by this ammount
+.PD 1
+
+.SH RETURN VALUE
+Returns 0 on no error. Returns -1 on unknown error. Returns a positive value
+on error. The index of an error (it may be the first, but that is not
+guaranteed) is the return value -1 (i.e., a return of 
+.I 1
+means that memory
+location 
+.I 0
+differs from the expected value).
+
+.SH NOTES
+This routine is similar to 
+.I BENV_MemCheckValue1D
+except the check
+is performed on the host rather than in the device. This typcially is
+implemented by allocating memory on the host, copying the data from the
+device, and then running the check on the host.
+
+.SH SEE ALSO
+BENV_MemCheckValue1D

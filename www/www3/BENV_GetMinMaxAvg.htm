@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_GetMinMaxAvg</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_GetMinMaxAvg">BENV_GetMinMaxAvg</H1>
+Determine the minimum, maximum, and average of integer values 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_GetMinMaxAvg(MPI_Comm comm, const int val[], int nval,
+                        int minval[], int maxval[], double avgval[])
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes
+
+<DT><B>val </B> <DD> Array of integer values
+
+<DT><B>nval </B> <DD> Number of values in </tt><tt>val
+</tt>
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>minval </B> <DD> The minimum value over all processes in <tt>comm</tt> for each element of
+<tt>val
+</tt>
+<DT><B>maxval </B> <DD> The maximum value over all processes in <tt>comm</tt> for each element of
+<tt>val
+</tt>
+<DT><B>avgval </B> <DD> The average value over all processes in <tt>comm</tt>, for each element of
+<tt>val</tt> and expressed as a double
+</DL>
+<P><B>Location:</B>topometrics.c<P>
+</BODY></HTML>

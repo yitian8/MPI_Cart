@@ -1,0 +1,54 @@
+.TH BENV_HwdescGetCoordTuple 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescGetCoordTuple \-  Given an HW desc, return a coordinate tuple for this process. 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescGetCoordTuple(MPI_Comm comm, hwdescCtx_t *hwc, int maxlevel,
+int coords[], int sizes[], int *nlevels)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of processes. Should be the same as used to create hw
+.PD 1
+.PD 0
+.TP
+.B hwc   
+- HW description
+.PD 1
+.PD 0
+.TP
+.B maxlevel 
+- size of coords and sizes; the maximum number of elements
+in the output tuples coords and sizes
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B coords 
+- Coordinate of this process at each level
+.PD 1
+.PD 0
+.TP
+.B sizes  
+- Size of this level (e.g., coordinates range from 0 to
+.PD 1
+.PD 0
+.TP
+.B nlevels 
+- Number of levels, i.e., number of elements in the tuple
+size-1)
+.PD 1
+
+.SH NOTES
+This routine is collective over 
+.I comm
+
+OPTION: could optionally provide pointers to names at each level.
+
+The most likely use is with 
+.I comm == hw[0].comm == MPI_COMM_WORLD
+\&.
+

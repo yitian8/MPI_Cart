@@ -1,0 +1,79 @@
+.TH BENV_HwdescArgDebugDecomp 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescArgDebugDecomp \-  Get arguments for debugging hwdesc usage 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescArgDebugDecomp(int argc, char **argv, int *argcnt,
+const char *prefix,
+int *nnobj, int nobjs[], int *forcedebug)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B argc 
+- Argument count
+.PD 1
+.PD 0
+.TP
+.B argv 
+- Argument vector
+.PD 1
+.PD 0
+.TP
+.B prefix 
+- Arguments have this prefix; may be null. See below
+.PD 1
+
+.SH INPUT/OUTPUT PARAMETERS
+.PD 0
+.TP
+.B argcnt 
+- pointer to the index of the current argument. Will be updated
+if an hwdesc parameter is found by the number of values read, not counting
+the argument itself.
+.PD 1
+.PD 0
+.TP
+.B nnobj 
+- Number of valid entries in nobjs
+.PD 1
+.PD 0
+.TP
+.B nobjs 
+- Array of number of objects, for nodes, sockets, and numa regions.
+Values not specified by an argument are unchaged. Should be initialized to
+all ones before the first call.
+.PD 1
+
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B forcedebug 
+- True if 
+.I BENV_HwdescGetDescGeneral
+should use the 
+.I nobjs
+values rather than trying to determine the hardward configuration.
+.PD 1
+
+.SH RETURN VALUES
+Returns 1 if an argument was found, 0 if not, and -1 on an error in the
+argument.
+
+.SH NOTES
+The parameter names may be modified with 
+.I BENV_HwdescArgConfig
+\&.
+If 
+.I prefix
+is not null, then arguments 
+.B must
+have the prefix in their name. E.g., if
+prefix is 
+.I -hw
+and the default name are used, then the valid argument name
+is 
+.I -hw-numnodes
+\&.
+

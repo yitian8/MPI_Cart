@@ -1,0 +1,63 @@
+.TH BENV_DarrayDecomposition 3 "7/9/2025" " " ""
+.SH NAME
+BENV_DarrayDecomposition \-  Distribute an array across processors 
+.SH SYNOPSIS
+.nf
+int BENV_DarrayDecomposition(int arraylen, int nproc, int idxproc,
+int distribkind, int *arrayidx, int *larraylen)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B arraylen 
+- Number of elements in the array
+.PD 1
+.PD 0
+.TP
+.B nproc    
+- Number of processes to distribute across
+.PD 1
+.PD 0
+.TP
+.B idxproc  
+- Index of this process, in the range of 0 to nproc-1
+.PD 1
+.PD 0
+.TP
+.B distribkind 
+- How the array is distributed. See below
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B arrayidx 
+- Index (from 0) of the first element in the array for this
+process
+.PD 1
+.PD 0
+.TP
+.B larraylen 
+- Number of elements in this local array. See below.
+.PD 1
+
+.SH NOTES
+
+distribkind values are
+.PD 0
+.TP
+.B 0 
+- Distribute equally; each process receives either arraylen/nproc
+or 1 + arraylen/nproc elements
+.PD 1
+.PD 0
+.TP
+.B 1 
+- HDF distribution; each process receives
+(arraylen+nproc-1)/nproc, except the last, which gets whatever is left
+over (guaranteed to be no larger than (arraylen+nproc-1)/nproc).
+.PD 1
+
+This performs a one-dimensional distribution. For multi-dimensional arrays,
+apply this to each dimension.
+

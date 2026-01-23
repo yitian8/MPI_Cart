@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemCheckValueWithHost</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemCheckValueWithHost">BENV_MemCheckValueWithHost</H1>
+Check the values of memory object on the host 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_MemCheckValueWithHost(MemObj_t *mo, int ndim, const int *gdims,
+        const int *lstarts, const int *loffsets, const int *ldims,
+        const int *ldimsdecl, double startval, double incrval)
+</PRE>
+<H2>Input Parameters</H2>
+<P>
+<H2>Notes</H2>
+Moves data to the host and uses the <tt>MEMOBJ_MALLOC</tt> version to check the data.
+This allows the user to rely only on code that runs on the host to perform
+checks (and with the corresponing init code, the initialization).
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

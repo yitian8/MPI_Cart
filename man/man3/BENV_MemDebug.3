@@ -1,0 +1,22 @@
+.TH BENV_MemDebug 3 "12/9/2025" " " ""
+.SH NAME
+BENV_MemDebug \-  Set debugging for the memory object routines 
+.SH SYNOPSIS
+.nf
+void BENV_MemDebug(int v, int wrank)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B v 
+- Set to 0 to turn off debugging. Values greater than 0 can indicate
+increasing levels of debugging, though at this time anything greater than
+zero is treated the same
+.PD 1
+.PD 0
+.TP
+.B wrank 
+- The rank in 
+.I MPI_COMM_WORLD
+of the process to issue output.
+.PD 1

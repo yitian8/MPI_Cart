@@ -1,0 +1,38 @@
+.TH BENV_HwdescNodefirst 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescNodefirst \-  convert hwdesc coordinates to a rank 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescNodefirst(int nl, const int coords[], const int sizes[],
+int order)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B nl 
+- Number of value (levels) in the coordinates
+.PD 1
+.PD 0
+.TP
+.B coords 
+- HW corrdinates given as 
+.I nl
+values
+.PD 1
+.PD 0
+.TP
+.B sizes 
+- Values in 
+.I coords
+[i] are between 0 and 
+.I sizes[i]-1
+
+.PD 1
+.PD 0
+.TP
+.B order 
+- Order of coordinates. Currently ignored, but could change the order
+.PD 1
+
+.SH RETURN VALUE
+The rank of this process with respect to the hw coordinates

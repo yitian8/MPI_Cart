@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_NodeFreeComms</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_NodeFreeComms">BENV_NodeFreeComms</H1>
+Free the elements in an hwdesc_t 
+<H2>Synopsis</H2>
+<PRE>
+void BENV_NodeFreeComms(hwdesc_t *hw, int hwdepth)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>hw </B> <DD> An <tt>hwdesc_t</tt> initialized by <tt>BENV_NodeGetComms
+</tt>
+<DT><B>hwdepth </B> <DD> Number of elements in <tt>hw</tt>, returned by <tt>BENV_NodeGetComms
+</tt>
+</DL>
+<P>
+<H2>Note</H2>
+Does not free <tt>hw[0].comm
+<P><B>Location:</B>nodeinfo.c<P></tt>
+</BODY></HTML>

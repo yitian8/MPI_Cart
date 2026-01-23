@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescPrintAll</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescPrintAll">BENV_HwdescPrintAll</H1>
+Generate a printed description of the hwdest_t description of the system 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescPrintAll(FILE *fp, MPI_Comm pcomm, hwdescCtx_t *hwc,
+                      int depth)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>fp </B> <DD> FILE pointer for output
+
+<DT><B>pcomm </B> <DD> Communicator for all processes. Call is collective over pcomm.
+This is the parent of the communicator for <tt>hw[0]</tt>. If this is
+<tt>MPI_COMM_WORLD</tt>, this should be <tt>MPI_COMM_NULL
+</tt>
+<DT><B>hwc </B> <DD> HwdescCtx_t from <tt>BENV_HwdescGetDescFromMPI</tt> or similar
+
+<DT><B>depth </B> <DD> Used to control indentation of output. Use <tt>0</tt> unless a different
+indentation is desired
+</DL>
+<P>
+<H2>Notes</H2>
+This is a collective call over <tt>pcomm</tt>. However, only the process with
+rank 0 in <tt>pcomm</tt> performs output. The implementation of this routine
+recursively calls itself to output information about each level in <tt>hw</tt>.
+The <tt>depth</tt> parameter is used to ensure that the output indents each level
+with respect to the previous level.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

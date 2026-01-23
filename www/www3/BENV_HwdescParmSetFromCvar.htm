@@ -1,0 +1,24 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescParmSetFromCvar</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescParmSetFromCvar">BENV_HwdescParmSetFromCvar</H1>
+Set relevant fields in a parms structure from cvars 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescParmSetFromCvar(hwdescParms_t *hwparms)
+</PRE>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>hwparms </B> <DD> HW Parms structure to set
+</DL>
+<P>
+<H2>Notes</H2>
+If any of the cvars <tt>cvar_hwdesc_ppn</tt>, <tt>cvar_hwdesc_spn</tt>, or
+<tt>cvar_hwdesc_numaps</tt> are greater than zero, use these to set the <tt>nobjs
+</tt>array in <tt>hwparms
+<P><B>Location:</B>hwdescutil.c<P></tt>
+</BODY></HTML>

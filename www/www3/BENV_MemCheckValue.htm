@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemCheckValue</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemCheckValue">BENV_MemCheckValue</H1>
+Check memory object values 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_MemCheckValue(MemObj_t *mo, int ndim, const int *gdims,
+        const int *lstarts, const int *loffsets, const int *ldims,
+        const int *ldimsdecl, double startval, double incrval)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>mo </B> <DD> The memory object to initialize
+
+<DT><B>ndim </B> <DD> number of dimensions for grid (between 1 and 3)
+
+<DT><B>gdims </B> <DD> size of the "global" grid
+
+<DT><B>lstarts </B> <DD> index in the global grid of the start of this subgrid
+
+<DT><B>loffsets </B> <DD> start of subcube to set within the local grid
+
+<DT><B>ldims </B> <DD> size of the "local" grid
+
+<DT><B>ldimsdecl </B> <DD> declared size of the local grid
+
+<DT><B>startval </B> <DD> initial value for grid
+
+<DT><B>incrval </B> <DD> increment each value by this ammount
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 0 on no error. Returns -1 on unknown error. Returns a positive value
+on error. The index of an error (it may be the first, but that is not
+guaranteed) is the return value -1 (i.e., a return of <tt>1</tt> means that memory
+location <tt>0</tt> differs from the expected value).
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

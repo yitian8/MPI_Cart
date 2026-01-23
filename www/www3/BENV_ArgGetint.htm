@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_ArgGetint</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_ArgGetint">BENV_ArgGetint</H1>
+Get an integer value from an argument list 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_ArgGetint(int i, int argc, char **argv, int *val)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>i </B> <DD> Index of argument to scan
+
+<DT><B>argc </B> <DD> Number of values in argument list
+
+<DT><B>argv </B> <DD> Vector of argument values
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>val </B> <DD> Value of <tt>argv[i]
+</tt>
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 0 on success and non-zero on failure
+<P>
+<H2>Notes</H2>
+Provided to combine checking for a value as well as correctness of the
+argument value.
+<P><B>Location:</B>misc.c<P>
+</BODY></HTML>

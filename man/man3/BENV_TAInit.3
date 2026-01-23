@@ -1,0 +1,22 @@
+.TH BENV_TAInit 3 "7/16/2025" " " ""
+.SH NAME
+BENV_TAInit \-  Create a timing array object 
+.SH SYNOPSIS
+.nf
+TActx *BENV_TAInit(int n1, int n2, int n3)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B n1, n2, n3 
+- Size of array in each dimension. These are ordered as
+(test-type, test-parameter, trial). I.e., if there are two test types,
+such as a blocking and nonblocking ping-pong, 
+.I n1
+is 2. If there are 10
+different message lengths, 
+.I n2
+is 10. If each test is run 5 times, 
+.I n3
+is 5.
+.PD 1

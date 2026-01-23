@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_NtetInitInfo</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_NtetInitInfo">BENV_NtetInitInfo</H1>
+Initialize an ntest for collecting information about runs 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_NtestInitInfo(ntestctx_t *ctx, int nmsgs)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>ctx </B> <DD> ntest context
+
+<DT><B>nmsgs </B> <DD> Number of different test lengths (e.g., message sizes) on which to
+store information
+</DL>
+<P>
+<H2>Notes</H2>
+Ntest can save information about how accurate its predictions of the time that
+a test will take, for each different size of test. This routine initializes
+space to collect that information.
+<P><B>Location:</B>ntest.c<P>
+</BODY></HTML>

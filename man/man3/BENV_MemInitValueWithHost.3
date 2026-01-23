@@ -1,0 +1,15 @@
+.TH BENV_MemInitValueWithHost 3 "12/9/2025" " " ""
+.SH NAME
+BENV_MemInitValueWithHost \-  Initialize a memory object using the host 
+.SH SYNOPSIS
+.nf
+int BENV_MemInitValueWithHost(MemObj_t *mo, int ndim, const int *gdims,
+const int *lstarts, const int *loffsets, const int *ldims,
+const int *ldimsdecl, double startval, double incrval)
+.fi
+.SH INPUT PARAMETERS
+
+.SH NOTES
+Implements an alternative to init/check on the device by performing
+the operations on the host and using the move to/from device features of
+a memory object.

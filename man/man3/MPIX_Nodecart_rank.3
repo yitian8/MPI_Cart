@@ -1,0 +1,34 @@
+.TH MPIX_Nodecart_rank 3 "10/9/2024" " " ""
+.SH NAME
+MPIX_Nodecart_rank \-  Determines process rank in communicator given Cartesian location 
+.SH SYNOPSIS
+.nf
+int MPIX_Nodecart_rank(MPI_Comm comm, const int coords[], int *rank)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- communicator with Cartesian structure (handle)
+.PD 1
+.PD 0
+.TP
+.B coords 
+- integer array (of size 
+.I ndims
+, the number of dimensions of
+the Cartesian topology associated with 
+.I comm
+) specifying the Cartesian
+coordinates of a process
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B rank 
+- rank of specified process (integer)
+.PD 1
+
+.SH NOTES
+Out-of-range coordinates are erroneous for non-periodic dimensions.

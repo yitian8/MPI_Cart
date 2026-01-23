@@ -1,0 +1,56 @@
+.TH BENV_MemInitValue1DWithHost 3 "12/9/2025" " " ""
+.SH NAME
+BENV_MemInitValue1DWithHost \-  Simplified initialization for Memory Objects, from the host 
+.SH SYNOPSIS
+.nf
+int BENV_MemInitValue1DWithHost(MemObj_t *mo, int gsize, int lstart,
+int loffset, int lsize,
+double startval, double incrval)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B mo 
+- Memory object to initialize
+.PD 1
+.PD 0
+.TP
+.B gsize 
+- size of the "global" 1D grid
+.PD 1
+.PD 0
+.TP
+.B lstart 
+- index in the global grid of the start of this 1D subgrid
+.PD 1
+.PD 0
+.TP
+.B loffset 
+- start of subcube to set within the local grid
+.PD 1
+.PD 0
+.TP
+.B lsize 
+- size of the "local" grid
+.PD 1
+.PD 0
+.TP
+.B startval 
+- initial value for grid
+.PD 1
+.PD 0
+.TP
+.B incrval 
+- increment each value by this ammount
+.PD 1
+
+.SH NOTES
+This routine is similar to 
+.I BENV_MemInitValue1D
+except the initialization
+is performed on the host rather than in the device. This typcially is
+implemented by allocating memory on the host, initializing it, and then
+copying the data to the device.
+
+.SH SEE ALSO
+BENV_MemInitValue1D

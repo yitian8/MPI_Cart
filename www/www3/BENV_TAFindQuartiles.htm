@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_TAFindQuartiles</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_TAFindQuartiles">BENV_TAFindQuartiles</H1>
+Given an array of data, find the quartiles 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_TAFindQuartiles(int n, int stride, const double *vals,
+                       double quartiles[5])
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>n </B> <DD> Number of elements
+
+<DT><B>stride </B> <DD> stride between elements (1 for contiguous elements)
+
+<DT><B>vals </B> <DD> array of values
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>quartiles </B> <DD> contains the min, first, second, third quartile, and max, in that
+order.
+</DL>
+<P>
+<H2>Notes</H2>
+If there are an even number of values, the median is computed as the average
+of the values immediate above and below. Similarly for the first and third
+quartile.
+<P><B>Location:</B>tarray.c<P>
+</BODY></HTML>

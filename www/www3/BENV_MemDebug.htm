@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemDebug</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemDebug">BENV_MemDebug</H1>
+Set debugging for the memory object routines 
+<H2>Synopsis</H2>
+<PRE>
+void BENV_MemDebug(int v, int wrank)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>v </B> <DD> Set to 0 to turn off debugging. Values greater than 0 can indicate
+increasing levels of debugging, though at this time anything greater than
+zero is treated the same
+
+<DT><B>wrank </B> <DD> The rank in <tt>MPI_COMM_WORLD</tt> of the process to issue output.
+</DL>
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

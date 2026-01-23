@@ -1,0 +1,52 @@
+.TH BENV_DebugArgRank 3 "11/10/2025" " " ""
+.SH NAME
+BENV_DebugArgRank \-  Look for debug options 
+.SH SYNOPSIS
+.nf
+int BENV_DebugArgRank(int argc, char **argv, int *argcnt)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B argc 
+- Argument count
+.PD 1
+.PD 0
+.TP
+.B argv 
+- Argument vector
+.PD 1
+.PD 0
+.TP
+.B name 
+- Arguments have this prefix; may be null. See below
+.PD 1
+
+.SH INPUT/OUTPUT PARAMETERS
+.PD 0
+.TP
+.B argcnt 
+- pointer to the index of the current argument. Will be updated
+if an hwdesc parameter is found by the number of values read, not counting
+the argument itself.
+.PD 1
+.PD 0
+.TP
+.B val 
+- Incremented by one if 
+.I -debug name
+seen
+.PD 1
+
+.SH NOTES
+This provides common processing for arguments of the form 
+.I -debugrank n
+,
+where 
+.I n
+is the rank in 
+.I MPI_COMM_WORLD
+that designates which process
+should generate debug output.
+
+Seealso: BENV_DebugArg, BENV_DebugArgClass

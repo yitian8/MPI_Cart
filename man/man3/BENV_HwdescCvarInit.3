@@ -1,0 +1,43 @@
+.TH BENV_HwdescCvarInit 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescCvarInit \-  Initialize the control variables for the hwdesc routines from environment variables 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescCvarInit(void)
+.fi
+.SH ENVIRONMENT VARIABLES
+.PD 0
+.TP
+.B BENV_HWDESC_DEBUG 
+- Enable debugging of node info
+.PD 1
+.PD 0
+.TP
+.B BENV_HWDESC_DEBUG_PPN 
+- Processes per node
+.PD 1
+.PD 0
+.TP
+.B BENV_HWDESC_DEBUG_SPN 
+- Sockets (packages) per node
+.PD 1
+.PD 0
+.TP
+.B BENV_HWDESC_DEBUG_NUMA 
+- Numa domains per socket
+.PD 1
+.PD 0
+.TP
+.B BENV_HWDESC_DEBUG_FROM_CVAR 
+- Debug creation of hwdescCtx_t using cvar values
+.PD 1
+.PD 0
+.TP
+.B BENV_HWDESC_ADDNODENAME 
+- If TRUE or true, add the node name in printing an
+hwdesc structure
+.PD 1
+
+.SH NOTES
+This routine should only be called once. If called again, it returns without
+performing any action.

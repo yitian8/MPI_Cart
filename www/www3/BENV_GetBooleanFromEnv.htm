@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_GetBooleanFromEnv</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_GetBooleanFromEnv">BENV_GetBooleanFromEnv</H1>
+Get a boolean value from an environment variable 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_GetBooleanFromEnv(const char *envname, int *value)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>envname </B> <DD> Name of environment variable
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>val </B> <DD> Value of the environment variable, interpreted as an boolean.
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 0 on success and non-zero on failure. A value of <tt>1</tt> means the
+environment variable is undefined. Any other value indicates that the
+environment variable is defined but has an unrecognized value.
+<P>
+<H2>Notes</H2>
+Provided to combine checking for a value as well as correctness of the
+argument value. True values may be <tt>true</tt> or <tt>yes</tt> in any case; false
+values may be <tt>false</tt> or <tt>no</tt> in any case.
+<P><B>Location:</B>misc.c<P>
+</BODY></HTML>

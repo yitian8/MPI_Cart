@@ -1,0 +1,27 @@
+.TH BENV_GetIntFromEnv 3 "12/17/2025" " " ""
+.SH NAME
+BENV_GetIntFromEnv \-  Get an integer value from an environment variable 
+.SH SYNOPSIS
+.nf
+int BENV_GetIntFromEnv(const char *envname, int *value)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B envname 
+- Name of environment variable
+.PD 1
+
+.SH OUTPUT PARAMETER
+.PD 0
+.TP
+.B val 
+- Value of the environment variable, interpreted as an integer
+.PD 1
+
+.SH RETURN VALUE
+Returns 0 on success and non-zero on failure
+
+.SH NOTES
+Provided to combine checking for a value as well as correctness of the
+argument value.

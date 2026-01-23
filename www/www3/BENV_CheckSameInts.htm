@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_CheckSameInts</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_CheckSameInts">BENV_CheckSameInts</H1>
+Check that all processes have the same values for an array of ints 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_CheckSameInts(MPI_Comm comm, const int *arr, int n)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes. Call is collective over <tt>comm
+</tt>
+<DT><B>arr  </B> <DD> Array of integers of length <tt>n
+</tt>
+<DT><B>n </B> <DD> Length of <tt>arr
+</tt>
+</DL>
+<P>
+<H2>Return values</H2>
+<DL>
+<DT><B>0 </B> <DD> Values are the same; i.e., <tt>arr[i]</tt> has the same value on all processes.
+
+<DT><B>&gt;0 </B> <DD> Values are different for <tt>arr[return_value-1]
+</tt>
+<DT><B>-1 </B> <DD> Internal error, likely unable to allocate temporary memory
+</DL>
+<P><B>Location:</B>collchk.c<P>
+</BODY></HTML>

@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_CreateSubarray</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_CreateSubarray">BENV_CreateSubarray</H1>
+Generalized MPI_Type_create_subarray 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_CreateSubarray(int ndims, const int gsize[], const int lsize[],
+                      const int lstart[], int order, MPI_Datatype oldtype,
+                      MPI_Datatype *newtype, MPI_Aint *offset)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>ndims </B> <DD> Number of dimensions of array
+
+<DT><B>gsize </B> <DD> Dimensions of the full array across all processes (i.e., the
+GlobalSIZE)
+
+<DT><B>lsize </B> <DD> Dimension of the array on this process (i.e., the LocalSIZE)
+
+<DT><B>lstart </B> <DD> Coordinates of the corner of the part of the array on this
+process. This is the corner with the lowest coordinate values.
+
+<DT><B>order </B> <DD> Either <tt>MPI_ORDER_C</tt> or <tt>MPI_ORDER_FORTRAN
+</tt>
+<DT><B>oldtype </B> <DD> MPI datatype for an element of the array. Typically a basic
+type such as <tt>MPI_DOUBLE
+</tt>
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>newtype </B> <DD> MPI datatype representing the local part of the global array on
+the calling process.
+
+<DT><B>offset </B> <DD> Offset of the start of the global array to the first element
+of the local array, relative to <tt>newtype</tt>. Note that both the <tt>newtype</tt> and
+<tt>offset</tt> must be used to specify the memory locations in the global array
+that correspond to the local array on the process.
+</DL>
+<P>
+<H2>Notes</H2>
+<P>
+This is effectively a re-implementation of <tt>MPI_Type_create_subarray</tt>,
+<H2>but with a few differences</H2>
+1. The initial offset is separate, not baked into the datatype. As such,
+it has the same parameters as <tt>MPI_Type_create_subarray</tt> but with one
+additional parameter, <tt>offset</tt>.
+2. It attempts to optimize for important special cases (which subarray
+should do - but may not)
+3. Only <tt>MPI_ORDER_C</tt> is implemented at this time
+4. Recall that <tt>MPI_Type_create_subarray</tt> was defined to support the creation
+of filetypes for distributed arrays. The description above mentions
+processes and talks about the mesh as distributed across processes, but
+this is not required and there is no explicit dependency on the process
+decomposition (other than how the subarray, given by <tt>lsize</tt> and <tt>lstart</tt>,
+is defined).
+<P><B>Location:</B>subarrays.c<P>
+</BODY></HTML>

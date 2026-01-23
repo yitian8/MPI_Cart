@@ -1,0 +1,119 @@
+.TH BENV_GetSizesMultDelta 3 "12/11/2025" " " ""
+.SH NAME
+BENV_GetSizesMultDelta \-  Return an array with an geometric progression of values Input Parameters: + start - First element in the progression . end - Last element. Actual last value may be less than 
+.I end
+depending on the value of 
+.I stride
+\&.
+factor - Values are 
+.I start
+, 
+.I start
+*
+.I factor
+, 
+.I start
+*
+.I factor
+*
+.I factor
+, ... , with additional values given by delta (see below) . delta - Add values that are separated by 
+.I delta
+(see below) - ndelta - Number of values to add around each value (see below) 
+.SH SYNOPSIS
+.nf
+int *BENV_GetSizesMultDelta(int start, int end, double factor, int delta,
+int ndelta, int *nsizes)
+.fi
+.SH OUTPUT PARAMETER
+.PD 0
+.TP
+.B nsizes 
+- Number of values in the returned array
+.PD 1
+
+.SH RETURN VALUE
+Pointer to an array, allocated with 
+.I malloc
+, containing the integers
+On error, 
+.I nsizes == -1
+and the return value is 
+.I NULL
+\&.
+
+The user should 
+.I free(ptr)
+where 
+.I ptr
+is the value returned by this routine.
+
+The values returned are 
+.I start
+, 
+.I start
++ 
+.I delta
+, 
+.I start
++ 2*
+.I delta
+, ...,
+.I start
++ 
+.I ndelta
+*
+.I delta
+, 
+.I start
+*
+.I factor
+- 
+.I ndelta
+*
+.I delta
+, 
+.I start
+*
+.I factor
+- (
+.I ndelta
+-1)*
+.I delta
+, ..., 
+.I start
+*
+.I factor
+, 
+.I start
+*
+.I factor
++ 
+.I delta
+, ..., 
+.I start
+*
+.I factor
++ 
+.I ndelta
+*
+.I delta
+, 
+.I start
+*
+.I factor
+*
+.I factor
+- 
+.I ndelta
+*
+.I delta
+, ... . That is create the geometric series with 
+.I start
+and 
+.I factor
+up to 
+.I end
+, and then add 2*
+.I ndelta
+elements, separated arithmetically arouncd each of those points.

@@ -1,0 +1,28 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_NodeSetHWForDebug</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_NodeSetHWForDebug">BENV_NodeSetHWForDebug</H1>
+Create a hardware hierarchy description for debugging 
+<H2>Synopsis</H2>
+<PRE>
+void BENV_NodeSetHWForDebug(int wsize)
+</PRE>
+<H2>Input Parameter</H2>
+<DL>
+<DT><B>wsize </B> <DD> Number of available processes
+</DL>
+<P>
+<H2>Notes</H2>
+Create a multi-node hierarchy even when there isn't one, such as for testing
+on a single node or on a laptop. This allows testing with hardware
+configurations that are not easily available. These values allow testing for
+modest numbers of processes.
+<P>
+<H2>ToDo</H2>
+Allow more complex hierarchies, including sockets and numa regions.
+<P><B>Location:</B>nodeinfo.c<P>
+</BODY></HTML>

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>hwinfo</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="hwinfo">hwinfo</H1>
+Example program to output the hardware hierarchy for an MPI program 
+<H2>Command Line Options</H2>
+<DL>
+<DT><B>-perrank </B> <DD> Provide additional output for each rank. See below
+
+<DT><B>-o fname </B> <DD> Send output to this filename instead of <tt>stdout
+</tt>
+<DT><B>-hw</B> <DD> name n - Standard hwdesc options, with prefix <tt>-hw</tt>. These include
+<tt>-hw-numnodes n</tt> and <tt>-hw-schedpolicy string</tt>. See <tt>BENV_HwdescArg</tt> for
+the full list
+
+<DT><B>-v </B> <DD> Enable debugging
+</DL>
+<P>
+<H2>Notes</H2>
+The output is written to <tt>stdout</tt> by default and includes the MPI
+library version string and a description of the hardware hierarchy
+as produced by <tt>BENV_HwdescGetLocal</tt>.
+<P>
+If <tt>-perrank</tt> is selected, more data is written to a separate file for
+each rank. The file name is of the form <tt>hwdesc-out-nnn.txt</tt>, where <tt>nnn
+</tt>is the rank in <tt>MPI_COMM_WORLD</tt> of the process.
+<P>
+This program requires an MPI version of at least 4.
+<P><B>Location:</B>hwinfo.c<P>
+</BODY></HTML>

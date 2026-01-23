@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemDeviceInit</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemDeviceInit">BENV_MemDeviceInit</H1>
+Initialize the device that uses the requested type of memory object 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_MemDeviceInit(MemObj_type mtype)
+</PRE>
+Input Parameter
+<DL>
+<DT><B>mtype </B> <DD> Type of memory (e.g., <tt>MEMOBJ_MALLOC</tt> or <tt>MEMOBJ_CUDA</tt>).
+</DL>
+<P>
+<H2>Notes</H2>
+Initializes a device that supports the selected memory type. This routine
+is not required for using the Memory object routines, but if it is not used,
+the user is responsible for any device initializations. See the source code
+for the CUDA implementation for an example.
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

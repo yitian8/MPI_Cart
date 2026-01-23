@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_GetNonLocalCounts</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_GetNonLocalCounts">BENV_GetNonLocalCounts</H1>
+Determine what communication is notlocal to a given communicator 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_GetNonLocalCounts(MPI_Comm comm, int nr, const int ranks[],
+                         MPI_Comm localcomm, int *nlocal, int *nnonlocal,
+                         int **localranks, int **nonlocalranks)
+</PRE>
+<P>
+Given a communicator, ranks within that communicator, and a <tt>local</tt> communicator, return the number and ranks of communication within and not within that local communicator
+<P>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of communicating processes
+
+<DT><B>nr </B> <DD> Number of communicating process (number of entries in <tt>ranks</tt>)
+
+<DT><B>ranks </B> <DD> Ranks of processes that the calling process communicates with; ranks are in <tt>comm
+</tt>
+<DT><B>localcomm </B> <DD> Communicator of local processes. Output results are with respect to this communicator
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>nlocal </B> <DD> Number of ranks in <tt>ranks</tt> that refer to processes in <tt>localcomm
+</tt>
+<DT><B>nnonlocal </B> <DD> Number of ranks in <tt>ranks</tt> that refer to processes not in <tt>localcomm
+</tt>
+<DT><B>localranks </B> <DD> If both <tt>localranks</tt> and <tt>nonlocalranks</tt> are non-null,
+returns an integer array of length <tt>nlocal</tt> with the ranks from <tt>ranks
+</tt>that correspond to processes in <tt>localcomm
+</tt>
+<DT><B>nonlocalranks </B> <DD> If both <tt>localranks</tt> and <tt>nonlocalranks</tt> are non-null,
+returns an integer array of length <tt>nnonlocal</tt> with the ranks from <tt>ranks
+</tt>that correspond to processes not in <tt>localcomm</tt>.
+</DL>
+<P>
+<H2>Notes</H2>
+This routine is local. If <tt>*nlocal</tt> is 0, <tt>localranks</tt> will be NULL.
+If <tt>*nnonlocal</tt> is 0, <tt>nonlocalranks</tt> will be NULL.
+<P><B>Location:</B>topometrics.c<P>
+</BODY></HTML>

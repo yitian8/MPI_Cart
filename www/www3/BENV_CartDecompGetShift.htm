@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_CartDecompGetShift</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_CartDecompGetShift">BENV_CartDecompGetShift</H1>
+Get rank of neighbor in a Cartesian process topology 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_CartDecompGetShift(cartdecompCtx *ctx, int d, int shift, int *nrank)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>ctx </B> <DD> A <tt>cartdecompCtx</tt> context created with <tt>BENV_CartdecompCreate
+</tt>
+<DT><B>d </B> <DD> Shift in this dimension
+
+<DT><B>shift </B> <DD> Amount of shift; may be poistive or negative
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>nrank </B> <DD> Rank of process shifted by <tt>shift</tt> in dimension <tt>d
+</tt>
+</DL>
+<P>
+SeeAlso: BENV_CartDecompCreate
+<P><B>Location:</B>decomp.c<P>
+</BODY></HTML>

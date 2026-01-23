@@ -1,0 +1,55 @@
+.TH BENV_GetMinMaxAvg 3 "9/18/2025" " " ""
+.SH NAME
+BENV_GetMinMaxAvg \-  Determine the minimum, maximum, and average of integer values 
+.SH SYNOPSIS
+.nf
+int BENV_GetMinMaxAvg(MPI_Comm comm, const int val[], int nval,
+int minval[], int maxval[], double avgval[])
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of processes
+.PD 1
+.PD 0
+.TP
+.B val 
+- Array of integer values
+.PD 1
+.PD 0
+.TP
+.B nval 
+- Number of values in 
+.I val
+
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B minval 
+- The minimum value over all processes in 
+.I comm
+for each element of
+.I val
+
+.PD 1
+.PD 0
+.TP
+.B maxval 
+- The maximum value over all processes in 
+.I comm
+for each element of
+.I val
+
+.PD 1
+.PD 0
+.TP
+.B avgval 
+- The average value over all processes in 
+.I comm
+, for each element of
+.I val
+and expressed as a double
+.PD 1

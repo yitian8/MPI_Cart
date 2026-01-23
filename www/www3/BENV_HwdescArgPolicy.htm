@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescArgPolicy</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescArgPolicy">BENV_HwdescArgPolicy</H1>
+Get the scheduler policy from argument or environment variable 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescArgPolicy(int argc, char **argv, int *argcnt,
+                       const char *prefix, const char *envstr,
+                       const char **policy)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>argc </B> <DD> Argument count
+
+<DT><B>argv </B> <DD> Argument vector
+
+<DT><B>prefix </B> <DD> Arguments have this prefix; may be null. See below
+</DL>
+<P>
+<H2>Input/output Parameters</H2>
+<DL>
+<DT><B>argcnt </B> <DD> pointer to the index of the current argument. Will be updated
+if an hwdesc parameter is found by the number of values read, not counting
+the argument itself.
+
+<DT><B>policy </B> <DD> Pointer to policy string, if available.  Allocated with <tt>malloc</tt>.
+Unchanged if no policy available. It shoiuld be initialized as null.
+</DL>
+<P>
+<H2>Return Values</H2>
+Returns 1 if an argument was found, 0 if not, and -1 on an error in the
+argument.
+<P>
+<H2>Notes</H2>
+The parameter names may be modified with <tt>BENV_HwdescArgConfig</tt>. If <tt>prefix
+</tt>is not null, then arguments <em>must</em> have the prefix in their name. E.g., if
+prefix is <tt>-hw</tt> and the default name are used, then the valid argument name
+is <tt>-hw-schedpolicy</tt>.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

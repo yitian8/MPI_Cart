@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescArgConfig</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescArgConfig">BENV_HwdescArgConfig</H1>
+Configure argument names for Hwdesc 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescArgConfig(const char *arg, const char *newname)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>arg </B> <DD> String matching defined names. See below
+
+<DT><B>newname </B> <DD> String with replacement argument name
+</DL>
+<P>
+<H2>Notes</H2>
+The known argument names are
+<PRE>
+   pm    - process map; default is "-pm"
+   no_pm - no process map; default is "-no-pm"
+   pname - process map file name; define is "-pname"
+   policy - scheduler policy
+   numnodes - For debugging, number of nodes
+   numsocks - For debugging, number of sockets per node
+   numnumas - For debugging, number of numa regions per socket
+</PRE>
+
+Because scheduler policy and debug options are not always desired,
+these use a separate set of routines to process the arguments.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

@@ -1,0 +1,80 @@
+.TH BENV_CartDecompCreate 3 "9/17/2025" " " ""
+.SH NAME
+BENV_CartDecompCreate \-  Create a Cartesian virtual process topology 
+.SH SYNOPSIS
+.nf
+int BENV_CartDecompCreate(int ndims, const int *psizes, const int *periods,
+MPI_Comm comm, int flavor, cartdecompCtx **ctx)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B ndims 
+- Number of dimensions in the Cartesian process topology
+.PD 1
+.PD 0
+.TP
+.B psizes 
+- Number of processes in each dimension
+.PD 1
+.PD 0
+.TP
+.B periods 
+- Boolean that indicates if the mesh is periodic in each dimension
+.PD 1
+.PD 0
+.TP
+.B comm 
+- Communicator of processes over which to create a Cartesian process
+topology
+.PD 1
+.PD 0
+.TP
+.B flavor 
+- Indicates how the Cartesian virtual process topology is created.
+See notes below.
+.PD 1
+
+.SH OUTPUT PARAMETER
+.PD 0
+.TP
+.B ctx 
+- A pointer to a structure that holds information about the created
+virtual process topology. This structure is defined in 
+.I include/decomp.h
+
+.PD 1
+
+.SH NOTES
+This is a convenience routine that allows selecting among different
+implementations of a Cartesian virtual process topology. The choice is
+deterimined first by the value of the environment variable
+.I BENV_CARTDECOMP_FLAVOR
+, then by the value of 
+.I flavor
+\&.
+Valid choices
+for 
+.I BENV_CARTDECOMP_FLAVOR
+include 
+.I MPI
+(use 
+.I MPI_Cart_create
+) and
+.I Simple
+(use cannonical C-order based on 
+.I psizes
+). The corresponding
+values of 
+.I flavor
+are 1 for 
+.I MPI
+and 2 for 
+.I Simple
+\&.
+
+
+In the longer term, we expect to add a node-aware implementation of
+creating a Cartesian process topology.
+
+See also: BENV_CartDecompFree

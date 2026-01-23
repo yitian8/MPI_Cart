@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemInitValue1D</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemInitValue1D">BENV_MemInitValue1D</H1>
+Simplified initialization for Memory Objects 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_MemInitValue1D(MemObj_t *mo, int gsize, int lstart, int loffset,
+                      int lsize, double startval, double incrval)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>mo </B> <DD> Memory object to initialize
+
+<DT><B>gsize </B> <DD> size of the "global" 1D grid
+
+<DT><B>lstart </B> <DD> index in the global grid of the start of this 1D subgrid
+
+<DT><B>loffset </B> <DD> start of subcube to set within the local grid
+
+<DT><B>lsize </B> <DD> size of the "local" grid
+
+<DT><B>startval </B> <DD> initial value for grid
+
+<DT><B>incrval </B> <DD> increment each value by this ammount
+</DL>
+<P>
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

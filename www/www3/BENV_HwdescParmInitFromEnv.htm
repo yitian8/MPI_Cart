@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescParmInitFromEnv</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescParmInitFromEnv">BENV_HwdescParmInitFromEnv</H1>
+Initialize and hwdescParms_t from the environment 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescParmInitFromEnv(hwdescParms_t *hwparm, const char *envbase)
+</PRE>
+<H2>Input Parameter</H2>
+<DL>
+<DT><B>envbase </B> <DD> Environment base name. Currently ignored
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>hwparm </B> <DD> Initialized <tt>hwdescParms_t
+</tt>
+</DL>
+<P>
+<H2>Notes</H2>
+This routine currectly uses and cvar values for the number of objects; see
+<tt>BENV_HwdescCvarInit</tt>. That routine is called to ensure that the cvars used
+<H2>have been initialized.  It also looks at these environment variables</H2>
+<P>
+<DL>
+<DT><B>BENV_HWDESC_SCHEDULER_POLICY </B> <DD> Scheduler policy string, e.g., "B:C"
+</DL>
+<P>
+Other values are set to defaults. Returns 0 on success.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

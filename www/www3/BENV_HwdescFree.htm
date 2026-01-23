@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescFree</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescFree">BENV_HwdescFree</H1>
+Free the elements of an hwdesc structure 
+<H2>Synopsis</H2>
+<PRE>
+void BENV_HwdescFree(hwdesc_t *hw, int hwlevel, int freetop)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>hw </B> <DD> The hwdesc structure.
+
+<DT><B>hwlevel </B> <DD> The number of valid levels in the hwdesc structure
+
+<DT><B>freetop </B> <DD> If true, free the communicator in the top (<tt>hw[0]</tt>) level
+</DL>
+<P>
+<H2>Notes</H2>
+This does not free the <tt>hw</tt> array itself, as that may have been allocated
+in the program without <tt>malloc</tt>.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

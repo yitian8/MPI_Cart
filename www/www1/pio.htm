@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>pio</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="pio">pio</H1>
+Measure parallel I/O performance 
+<H2>Command line arguments</H2>
+<DL>
+<DT><B>-v  </B> <DD> Verbose mode. Multiple options may be used to produce more detailed\n\
+output
+
+<DT><B>-totsize n </B> <DD> Total file size is n bytes
+
+<DT><B>-blksize n </B> <DD> I/O transfer size is n bytes
+
+<DT><B>-np n </B> <DD> n processes perform I/O concurrently
+
+<DT><B>-leavefiles </B> <DD> pio with not remove files that it creates
+
+<DT><B>-read </B> <DD> pio will read instead of write
+
+<DT><B>-path path </B> <DD> Add path to the directory paths to test. Multiple -path options
+may be used to test different file systewms during the same
+run of pio
+
+<DT><B>-basename name </B> <DD> name if the filename to use (not including the directory
+path)
+
+<DT><B>-outname oname </B> <DD> write results, such as timing data, to oname
+
+<DT><B>-ntests n </B> <DD> Run each test n times
+
+<DT><B>-usage or </B> <DD> help     - Generate this output
+</DL>
+<P>
+<H2>Notes</H2>
+This program tests concurrent POSIX I/O from multiple MPI processes to a
+single file.
+<P><B>Location:</B>pio.c<P>
+</BODY></HTML>

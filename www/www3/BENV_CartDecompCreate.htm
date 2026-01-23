@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_CartDecompCreate</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_CartDecompCreate">BENV_CartDecompCreate</H1>
+Create a Cartesian virtual process topology 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_CartDecompCreate(int ndims, const int *psizes, const int *periods,
+                        MPI_Comm comm, int flavor, cartdecompCtx **ctx)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>ndims </B> <DD> Number of dimensions in the Cartesian process topology
+
+<DT><B>psizes </B> <DD> Number of processes in each dimension
+
+<DT><B>periods </B> <DD> Boolean that indicates if the mesh is periodic in each dimension
+
+<DT><B>comm </B> <DD> Communicator of processes over which to create a Cartesian process
+topology
+
+<DT><B>flavor </B> <DD> Indicates how the Cartesian virtual process topology is created.
+See notes below.
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>ctx </B> <DD> A pointer to a structure that holds information about the created
+virtual process topology. This structure is defined in <tt>include/decomp.h
+</tt>
+</DL>
+<P>
+<H2>Notes</H2>
+This is a convenience routine that allows selecting among different
+implementations of a Cartesian virtual process topology. The choice is
+deterimined first by the value of the environment variable
+<tt>BENV_CARTDECOMP_FLAVOR</tt>, then by the value of <tt>flavor</tt>. Valid choices
+for <tt>BENV_CARTDECOMP_FLAVOR</tt> include <tt>MPI</tt> (use <tt>MPI_Cart_create</tt>) and
+<tt>Simple</tt> (use cannonical C-order based on <tt>psizes</tt>). The corresponding
+values of <tt>flavor</tt> are 1 for <tt>MPI</tt> and 2 for <tt>Simple</tt>.
+<P>
+In the longer term, we expect to add a node-aware implementation of
+creating a Cartesian process topology.
+<P>
+See also: BENV_CartDecompFree
+<P><B>Location:</B>decomp.c<P>
+</BODY></HTML>

@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_StringBcast</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_StringBcast">BENV_StringBcast</H1>
+Broadcast a string to all processes in a communicator 
+<H2>Synopsis</H2>
+<PRE>
+const char *BENV_StringBcast(const char *s, int root, MPI_Comm comm)
+</PRE>
+<H2>Input parmeters</H2>
+<DL>
+<DT><B>s </B> <DD> String to send. Must be null terminated. Significant only at root.
+
+<DT><B>root </B> <DD> rank of sending process. All others receive the string
+
+<DT><B>comm </B> <DD> Communicator for message
+</DL>
+<P>
+<H2>Return Value</H2>
+A pointer to the string that was received.  The memory for this string is
+allocated with <tt>malloc</tt> and it is the responsibility of the user to free
+the memory when it is no longer needed.  On error, a null string is returned.
+The process with <tt>rank = root</tt> returns the value of <tt>s</tt>, unless an error is
+encountered.
+<P>
+<H2>Notes</H2>
+This routine sends a null-terminated string of arbitrary length to all
+other processes in the commuicator. Blocking <tt>MPI_Bcast</tt> is used. If message
+isolation is needed, the user should create a separate communicator.
+<P><B>Location:</B>mstring.c<P>
+</BODY></HTML>

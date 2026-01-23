@@ -1,0 +1,74 @@
+
+.TH BENV_HwdescGetDescFromPolicy 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescGetDescFromPolicy \-  Create an hwdescCtx_t from a known scheduler policy and known rank in a communicator 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescGetDescFromPolicy(MPI_Comm comm, const char *policy,
+int np, int rank, int nnobj,
+const int nobjs[], hwdescCtx_t **hwc)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of processes. Typically 
+.I MPI_COMM_WORLD
+\&.
+
+.PD 1
+.PD 0
+.TP
+.B policy 
+- String with scheduler policy. See notes for valid policies.
+.PD 1
+.PD 0
+.TP
+.B np 
+- Number of processes
+.PD 1
+.PD 0
+.TP
+.B rank 
+- Rank (in 
+.I MPI_COMM_WORLD
+) of this process
+.PD 1
+.PD 0
+.TP
+.B nnobj 
+- Number of defined objects - e.g., 
+.I nobjs[0]
+to 
+.I nobjs[nnobj-1]
+are valid. Must be less than 4.
+.PD 1
+.PD 0
+.TP
+.B nobjs 
+- There are 
+.I nobjs[0]
+nodes and 
+.I nobjs[1]
+sockets on each node
+.I nobjs[2]
+NUMA regions in each socket.
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B hwc 
+- Pointer to hwdescCtx_t describing the hardware hierarchy
+.PD 1
+
+.SH NOTES
+This routine provides an alternative way to create an 
+.I hwdesc
+description
+of the hardware on which a parallel application is running. For example, an
+MPI implementation may not provide MPI 4 features that provide this information,
+or may not provide the level of detail needed. Applications have typically made
+assumptions about the scheduler policy in assigning processes to nodes,
+sockets, and cores, and this routine simply makes it easier to work with
+node-aware and other approaches even when hardware information is not avaiable.

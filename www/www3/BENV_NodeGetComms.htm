@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_NodeGetComms</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_NodeGetComms">BENV_NodeGetComms</H1>
+Return communicators for nodes, sockets, etc. 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_NodeGetComms(MPI_Comm comm, hwdescCtx_t **hwc)
+</PRE>
+<H2>Input parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes for which to find the node and other
+communicators
+
+<DT><B>maxdepth </B> <DD> size (number of elements) of the hw array
+</DL>
+<P>
+<H2>Output parameters</H2>
+<DL>
+<DT><B>hwc </B> <DD> Pointer to hwdescCtx_t describing the hardware hierarchy
+</DL>
+<P>
+<H2>Special Features</H2>
+If the environment variable <tt>BENV_NODEINFO_DEBUG</tt> is set to <tt>true</tt>, this routine
+will ignore the hardware and return a decomposition of nodes based instead
+on the value <tt>BENV_NODEINFO_DEBUG_PPN</tt>, which should be a string representing
+a positive integer. This is used to debug applications that depend on a
+decomposition into nodes without requiring that many physical nodes.
+<P>
+<H2>Notes</H2>
+This is a convenience function that provides node, socket(package) and
+potentially additional information about the processes in a communicator.
+<P>
+Using this information, a new communicator can be constructed that maps
+processes to nodes, sockets, and cores in any desired way, such as
+contiguous ranks on sockets, then nodes.
+<P>
+/// Is this text useful anywhere, e.g., in hwdescutil.c?
+The entries of hw are
+<PRE>
+    hw[0].comm - same as input comm
+    hw[1].comm - communicator of processes on the same node
+    hw[2].comm - communicator of processes on the same socket or other
+                 hardware region
+    hw[3].comm - communicator of processes on the same memory region
+                 (potentially numaregion, e.g., cores sharing the same
+                 L2 cache)
+</PRE>
+
+The specifics of the entries will depend on the MPI implementation and
+the hardware environment
+<P>
+<H2>Implementation Notes</H2>
+This routine prefers to use <tt>BENV_HwdescGetDescFromMPI</tt>, which uses the
+<tt>MPI_COMM_TYPE_HW_UNGUIDED</tt> split type to create the hw array. If that
+is not available, or if it does not provide similarly useful data,
+then <tt>MPI_COMM_TYPE_SHARED</tt> is used, along with attempts at determining
+core and socket.
+<P>
+Not currently implemented is the use of hwloc to access information about
+the hardware configuration.
+<P><B>Location:</B>nodeinfo.c<P>
+</BODY></HTML>

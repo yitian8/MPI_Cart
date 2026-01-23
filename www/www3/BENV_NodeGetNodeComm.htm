@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_NodeGetNodeComm</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_NodeGetNodeComm">BENV_NodeGetNodeComm</H1>
+Convenience routine to return node communicators 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_NodeGetNodeComm(MPI_Comm comm, MPI_Comm *nodecomm, int *nodenum,
+    int *nodeidx)
+</PRE>
+<H2>Input Parameter</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes. Typically <tt>MPI_COMM_WORLD</tt> but can be
+any communicator
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>nodecomm </B> <DD> Communicator of processes withn <tt>comm</tt> that are on the same node
+
+<DT><B>nodenum  </B> <DD> Number of distinct nodes
+
+<DT><B>nodeidx  </B> <DD> Number of this node within <tt>comm</tt>.
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 0 on success. May return non-zero error if the node communicators
+are not the same size.
+<P>
+<H2>Notes</H2>
+&lt;say something about a debug option. Extra argument? Routine call?&gt;
+<P><B>Location:</B>nodeinfo.c<P>
+</BODY></HTML>

@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemCheckValue1D</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemCheckValue1D">BENV_MemCheckValue1D</H1>
+Simplified value check for Memory Objects 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_MemCheckValue1D(MemObj_t *mo, int gsize, int lstart,
+                       int loffset, int lsize,
+                       double startval, double incrval)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>mo </B> <DD> Memory object to initialize
+
+<DT><B>gsize </B> <DD> size of the "global" 1D grid
+
+<DT><B>lstart </B> <DD> index in the global grid of the start of this 1D subgrid
+
+<DT><B>loffset </B> <DD> start of subcube to set within the local grid
+
+<DT><B>lsize </B> <DD> size of the "local" grid
+
+<DT><B>startval </B> <DD> initial value for grid
+
+<DT><B>incrval </B> <DD> increment each value by this ammount
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 0 on no error. Returns -1 on unknown error. Returns a positive value
+on error. The index of an error (it may be the first, but that is not
+guaranteed) is the return value -1 (i.e., a return of <tt>1</tt> means that memory
+location <tt>0</tt> differs from the expected value).
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

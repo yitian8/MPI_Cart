@@ -1,0 +1,46 @@
+.TH BENV_ScanScaledInt 3 "12/11/2025" " " ""
+.SH NAME
+BENV_ScanScaledInt \-  Read an int from a string, which may be follwed a modifier for k or m 
+.SH SYNOPSIS
+.nf
+int BENV_ScanScaledInt(const char **str, int usepwr2, int *err)
+.fi
+.SH INPUT PARAMETER
+.PD 0
+.TP
+.B usepwr2 
+- If true, modifiers always imply power of 2 (e.g., 1024 instead of
+1000 for k)
+.PD 1
+
+.SH INPUT/OUTPUT PARAMETER
+.PD 0
+.TP
+.B str 
+- pointer the the string on imput. On output, pointer to the next
+character after those processed
+.PD 1
+
+.SH OUTPUT PARAMETER
+.PD 0
+.TP
+.B err 
+- 0 on success, non-zero on failure
+.PD 1
+
+.SH RETURN VALUE
+Returns the integer value of the scanned string
+
+.SH NOTES
+Scan an int, which may be followed by a scaling. Valid scalings are
+.nf
+k or K             1000
+ki, Ki, kI, or KI  1024
+m or M             1000000
+mi, Mi, mI, or MI  1048576   (=1024*1024)
+.fi
+
+If the argument 
+.I usepwr2
+is true, then the scaling is 1024 for k or K and
+1048576 for m or M. Update the passed argument to point to the next character.

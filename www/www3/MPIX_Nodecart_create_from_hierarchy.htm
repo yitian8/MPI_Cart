@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>MPIX_Nodecart_create_from_hierarchy</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="MPIX_Nodecart_create_from_hierarchy">MPIX_Nodecart_create_from_hierarchy</H1>
+Generate a Cartesian decomposition of processes using a hierarchy description 
+<H2>Synopsis</H2>
+<PRE>
+int MPIX_Nodecart_create_from_hierarchy(MPI_Comm comm,
+                                    const hwdesc_t hwdesc[], int nlevels,
+                                    int ndims, int dims[],
+                                    const int periods[],
+                                    int cartcoords[], int *newrank,
+                                    struct cartHierarchy **carth_ptr)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Input communicator
+
+<DT><B>hwdesc </B> <DD> Node hierarchy array of type hwdesc_t; see <tt>BENV_HwdescGetLocal
+</tt>
+<DT><B>nlevels </B> <DD> Depth of hierarchy array
+
+<DT><B>ndims   </B> <DD> Number of dimensions
+
+<DT><B>periods </B> <DD> flag indicating whether mesh is periodic in each dimension
+</DL>
+<P>
+<H2>Input/Output Parameters</H2>
+<DL>
+<DT><B>dims    </B> <DD> On input, preselected dimensions of the Cartesian
+decomposition, if any. On output, the dimensions of the cartcom
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>cartcoords </B> <DD> Coordinates in of the calling process in the Cartesian process
+topology
+
+<DT><B>newrank </B> <DD> rank of the process in the new Cartesian process topology,
+assuming C ordering of the coordinates
+
+<DT><B>carth </B> <DD> hardware-aware Cartesian hierarchy
+</DL>
+<P>
+<H2>Notes</H2>
+This routine also adds an attribute to the <tt>cartcomm</tt> that allows access to
+the values needed to implement the MPI Cartesian process topology information
+routines, e.g., <tt>MPI_Cart_coords</tt>.  The value <tt>periods</tt> is used for this
+purpose and (currently) not used to determine the process mapping or
+dimensions.
+<P>
+The only collective part of this routine is a check on consistency
+across all processes in <tt>comm</tt>.
+<P><B>Location:</B>ncart.c<P>
+</BODY></HTML>

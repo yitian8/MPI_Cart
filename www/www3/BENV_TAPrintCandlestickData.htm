@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_TAPrintCandlestickData</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_TAPrintCandlestickData">BENV_TAPrintCandlestickData</H1>
+Output data table for a candlestick plot 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_TAPrintCandlestickData(FILE *fp, int n, const int *xval,
+                             const double *qvals)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>fp </B> <DD> FILE pointer for output
+
+<DT><B>n </B> <DD> Number of data items
+
+<DT><B>xval </B> <DD> x axis values. Integers, as this routine is typically used
+where the x value is a message or problem size
+
+<DT><B>qvals </B> <DD> the values for the candlestick plot, as an array of values. This
+is an array with 5 entries for each data item (<tt>xval</tt>), giving box_min,
+whisker_min, whisker_high, box_high, and median, in that order
+</DL>
+<P>
+<H2>Notes</H2>
+This simply outputs the data in the natural order for plotting.
+<P><B>Location:</B>gplot.c<P>
+</BODY></HTML>

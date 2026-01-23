@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescGetDescFromPolicy</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescGetDescFromPolicy">BENV_HwdescGetDescFromPolicy</H1>
+Create an hwdescCtx_t from a known scheduler policy and known rank in a communicator 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescGetDescFromPolicy(MPI_Comm comm, const char *policy,
+                              int np, int rank, int nnobj,
+                              const int nobjs[], hwdescCtx_t **hwc)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes. Typically <tt>MPI_COMM_WORLD</tt>.
+
+<DT><B>policy </B> <DD> String with scheduler policy. See notes for valid policies.
+
+<DT><B>np </B> <DD> Number of processes
+
+<DT><B>rank </B> <DD> Rank (in <tt>MPI_COMM_WORLD</tt>) of this process
+
+<DT><B>nnobj </B> <DD> Number of defined objects - e.g., <tt>nobjs[0]</tt> to <tt>nobjs[nnobj-1]
+</tt>are valid. Must be less than 4.
+
+<DT><B>nobjs </B> <DD> There are <tt>nobjs[0]</tt> nodes and <tt>nobjs[1]</tt> sockets on each node
+<tt>nobjs[2]</tt> NUMA regions in each socket.
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>hwc </B> <DD> Pointer to hwdescCtx_t describing the hardware hierarchy
+</DL>
+<P>
+<H2>Notes</H2>
+This routine provides an alternative way to create an <tt>hwdesc</tt> description
+of the hardware on which a parallel application is running. For example, an
+MPI implementation may not provide MPI 4 features that provide this information,
+or may not provide the level of detail needed. Applications have typically made
+assumptions about the scheduler policy in assigning processes to nodes,
+sockets, and cores, and this routine simply makes it easier to work with
+node-aware and other approaches even when hardware information is not avaiable.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

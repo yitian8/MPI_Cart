@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescGetDescFromDebug</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescGetDescFromDebug">BENV_HwdescGetDescFromDebug</H1>
+Create an hwdescCtx_t for debugging 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescGetDescFromDebug(MPI_Comm comm, int nnobj, const int nobjs[],
+                             hwdescCtx_t **hwc)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes
+
+<DT><B>nnobj </B> <DD> The number of valid elements of <tt>nobjs
+</tt>
+<DT><B>nobjs </B> <DD> There are <tt>nobjs[0]</tt> nodes, <tt>nobjs[1]</tt> sockets, and <tt>nobjs[2]</tt> NUMA
+regions on each socket (<tt>nnobj</tt> indicates how many values are provided<tt>)
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>hwc </B> <DD> Pointer to </tt>hwdescCtx_t<tt> describing the hardware hierarchy
+</DL>
+<P>
+<H2>Notes</H2>
+This uses values set for several CVARs, as well as values in </tt>nobjs<tt>, to
+create an </tt>hwdescCtx_t<tt>.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

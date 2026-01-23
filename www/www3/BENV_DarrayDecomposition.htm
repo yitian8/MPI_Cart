@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_DarrayDecomposition</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_DarrayDecomposition">BENV_DarrayDecomposition</H1>
+Distribute an array across processors 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_DarrayDecomposition(int arraylen, int nproc, int idxproc,
+                           int distribkind, int *arrayidx, int *larraylen)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>arraylen </B> <DD> Number of elements in the array
+
+<DT><B>nproc    </B> <DD> Number of processes to distribute across
+
+<DT><B>idxproc  </B> <DD> Index of this process, in the range of 0 to nproc-1
+
+<DT><B>distribkind </B> <DD> How the array is distributed. See below
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>arrayidx </B> <DD> Index (from 0) of the first element in the array for this
+process
+
+<DT><B>larraylen </B> <DD> Number of elements in this local array. See below.
+</DL>
+<P>
+<H2>Notes</H2>
+<P>
+distribkind values are
+<DL>
+<DT><B>0 </B> <DD> Distribute equally; each process receives either arraylen/nproc
+or 1 + arraylen/nproc elements
+
+<DT><B>1 </B> <DD> HDF distribution; each process receives
+(arraylen+nproc-1)/nproc, except the last, which gets whatever is left
+over (guaranteed to be no larger than (arraylen+nproc-1)/nproc).
+</DL>
+<P>
+This performs a one-dimensional distribution. For multi-dimensional arrays,
+apply this to each dimension.
+<P>
+<P><B>Location:</B>meshsup.c<P>
+</BODY></HTML>

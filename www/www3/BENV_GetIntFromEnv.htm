@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_GetIntFromEnv</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_GetIntFromEnv">BENV_GetIntFromEnv</H1>
+Get an integer value from an environment variable 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_GetIntFromEnv(const char *envname, int *value)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>envname </B> <DD> Name of environment variable
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>val </B> <DD> Value of the environment variable, interpreted as an integer
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 0 on success and non-zero on failure
+<P>
+<H2>Notes</H2>
+Provided to combine checking for a value as well as correctness of the
+argument value.
+<P><B>Location:</B>misc.c<P>
+</BODY></HTML>

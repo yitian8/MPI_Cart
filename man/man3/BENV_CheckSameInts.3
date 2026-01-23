@@ -1,0 +1,50 @@
+.TH BENV_CheckSameInts 3 "1/11/2025" " " ""
+.SH NAME
+BENV_CheckSameInts \-  Check that all processes have the same values for an array of ints 
+.SH SYNOPSIS
+.nf
+int BENV_CheckSameInts(MPI_Comm comm, const int *arr, int n)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of processes. Call is collective over 
+.I comm
+
+.PD 1
+.PD 0
+.TP
+.B arr  
+- Array of integers of length 
+.I n
+
+.PD 1
+.PD 0
+.TP
+.B n 
+- Length of 
+.I arr
+
+.PD 1
+
+.SH RETURN VALUES
+.PD 0
+.TP
+.B 0 
+- Values are the same; i.e., 
+.I arr[i]
+has the same value on all processes.
+.PD 1
+.PD 0
+.TP
+.B >0 
+- Values are different for 
+.I arr[return_value-1]
+
+.PD 1
+.PD 0
+.TP
+.B -1 
+- Internal error, likely unable to allocate temporary memory
+.PD 1

@@ -1,0 +1,23 @@
+This is the smptest program, a program to measure communication between SMP
+nodes. It is a generalization of the classic ping-pong test. It is part of the
+baseenv package, which is a much larger (and still under development) package
+or routines that support building distributed memory parallel programs.
+
+
+A typical way to run smptest is
+
+mpiexec -n 128 ./smptest -nprocs 1:64\*2
+
+This assumes two nodes with 64 cores each. Data will be provided for
+1,2,4,8,16,32,64 processor pairs.
+
+mpiexec -n 128 ./smptest -nprocs 1:7,8:64\*2
+
+This provides more information, giving data for
+1,2,3,4,5,6,7,8,16,32,64 processor pairs.
+
+The -sizes argument uses the same format to describe message sizes
+
+mpiexec -n 128 ./smptest -nprocs 1:64\*2 -sizes 1:1100000\*2
+
+provides information for a larger range of sizes.

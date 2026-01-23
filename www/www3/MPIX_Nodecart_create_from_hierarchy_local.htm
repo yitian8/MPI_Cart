@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>MPIX_Nodecart_create_from_hierarchy_local</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="MPIX_Nodecart_create_from_hierarchy_local">MPIX_Nodecart_create_from_hierarchy_local</H1>
+Generate a Cartesian decomposition of processes using a hierarchy description 
+<H2>Synopsis</H2>
+<PRE>
+int BENVi_Nodecart_create_from_hierarchy_local(const hwlevs_t *hwlevs,
+                                          int ndims, int dims[],
+                                          const int periods[],
+                                          int cartcoords[], int *newrank,
+                                          cartHierarchy **carth_ptr)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>hwlevs </B> <DD> Simplified hardware hierarchy - an hwlevs_t with levels
+that are common amoung all processes that will call this routine. This
+must include the individual processors, e.g., not just the down to the
+nodes and sockets.
+
+<DT><B>ndims   </B> <DD> Number of dimensions
+
+<DT><B>periods </B> <DD> flag indicating whether mesh is periodic in each dimension
+
+<DT><B>origrank </B> <DD> Original rank (coorespding to the <tt>objidx</tt> fields of the
+<tt>hwhierarchy</tt>)
+</DL>
+<P>
+<H2>Input/Output Parameters</H2>
+<DL>
+<DT><B>dims    </B> <DD> On input, preselected dimensions of the Cartesian
+decomposition, if any. Zero means that the dimension is not preselected.
+On output, the dimensions of the cartcom.
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>cartcoords </B> <DD> Coordinates in of the calling process in the Cartesian process
+topology
+
+<DT><B>newrank </B> <DD> rank of the process in the new Cartesian process topology,
+assuming C ordering of the coordinates
+
+<DT><B>carth </B> <DD> hardware-aware Cartesian hierarchy
+</DL>
+<P>
+<H2>Notes</H2>
+This routine is local, not collective, and can be used outside of an MPI
+environment.
+The value <tt>periods</tt> is currently not used to determine the process mapping or
+dimensions.
+<P><B>Location:</B>cartrank.c<P>
+</BODY></HTML>

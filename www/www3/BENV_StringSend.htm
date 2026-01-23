@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_StringSend</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_StringSend">BENV_StringSend</H1>
+Send a string to another process using MPI Send 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_StringSend(const char *s, int dest, int tag, MPI_Comm comm)
+</PRE>
+<H2>Input parmeters</H2>
+<DL>
+<DT><B>s </B> <DD> String to send. Must be null terminated
+
+<DT><B>dest </B> <DD> Rank of destination process
+
+<DT><B>tag  </B> <DD> Message tag
+
+<DT><B>comm </B> <DD> Communicator for message
+</DL>
+<P>
+<H2>Notes</H2>
+This routine sends a null-terminated string of arbitrary length to another
+process. Blocking <tt>MPI_Send</tt> is used.  If message isolation is needed,
+the user should create a separate communicator.
+<P><B>Location:</B>mstring.c<P>
+</BODY></HTML>

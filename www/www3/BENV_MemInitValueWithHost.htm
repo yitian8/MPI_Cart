@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemInitValueWithHost</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemInitValueWithHost">BENV_MemInitValueWithHost</H1>
+Initialize a memory object using the host 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_MemInitValueWithHost(MemObj_t *mo, int ndim, const int *gdims,
+        const int *lstarts, const int *loffsets, const int *ldims,
+        const int *ldimsdecl, double startval, double incrval)
+</PRE>
+<H2>Input Parameters</H2>
+<P>
+<H2>Notes</H2>
+Implements an alternative to init/check on the device by performing
+the operations on the host and using the move to/from device features of
+a memory object.
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

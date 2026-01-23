@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_SeqBegin</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_SeqBegin">BENV_SeqBegin</H1>
+Begin a sequential section 
+<H2>Synopsis</H2>
+<PRE>
+void BENV_SeqBegin(MPI_Comm comm)
+</PRE>
+<H2>Input Parameter</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of all processes involved in sequential section
+</DL>
+<P>
+<H2>Notes</H2>
+This routine is collective over the <tt>comm</tt>; only one process at a time
+executes the code between the call to this routine and to <tt>BENV_SeqEnd</tt>;
+the others wait.  The processes execute in rank order (in <tt>comm</tt>)
+<P>
+<H2>See also</H2>
+BENV_SeqEnd
+<P><B>Location:</B>seq.c<P>
+</BODY></HTML>

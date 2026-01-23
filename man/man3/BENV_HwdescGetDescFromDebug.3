@@ -1,0 +1,53 @@
+.TH BENV_HwdescGetDescFromDebug 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescGetDescFromDebug \-  Create an hwdescCtx_t for debugging 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescGetDescFromDebug(MPI_Comm comm, int nnobj, const int nobjs[],
+hwdescCtx_t **hwc)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of processes
+.PD 1
+.PD 0
+.TP
+.B nnobj 
+- The number of valid elements of 
+.I nobjs
+
+.PD 1
+.PD 0
+.TP
+.B nobjs 
+- There are 
+.I nobjs[0]
+nodes, 
+.I nobjs[1]
+sockets, and 
+.I nobjs[2]
+NUMA
+regions on each socket (
+.I nnobj
+indicates how many values are provided
+.I )
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B hwc 
+- Pointer to 
+hwdescCtx_t
+.I  describing the hardware hierarchy
+.PD 1
+
+.SH NOTES
+This uses values set for several CVARs, as well as values in 
+nobjs
+.I , to
+create an 
+hwdescCtx_t
+.I .

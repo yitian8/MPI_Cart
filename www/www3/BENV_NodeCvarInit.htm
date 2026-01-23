@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_NodeCvarInit</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_NodeCvarInit">BENV_NodeCvarInit</H1>
+Initialize the control variables for the nodeinfo routines from environment variables 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_NodeCvarInit(void)
+</PRE>
+<H2>Environment Variables</H2>
+<DL>
+<DT><B>BENV_NODEINFO_DEBUG </B> <DD> Enable debugging of node info
+
+<DT><B>BENV_NODEINFO_DEBUG_PPN </B> <DD> Processes per node
+
+<DT><B>BENV_NODEINFO_DEBUG_SPN </B> <DD> Sockets (packages) per node
+
+<DT><B>BENV_NODEINFO_DEBUG_NUMA </B> <DD> Numa domains per socket
+
+<DT><B>BENV_NODEINFO_DEBUG_SPLIT </B> <DD> Debug split of node
+</DL>
+<P><B>Location:</B>nodeinfo.c<P>
+</BODY></HTML>

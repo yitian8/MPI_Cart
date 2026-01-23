@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemInitValue</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemInitValue">BENV_MemInitValue</H1>
+Initialize a memory object as a subgrid within a larger grid 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_MemInitValue(MemObj_t *mo, int ndim, const int *gdims,
+        const int *lstarts, const int *loffsets, const int *ldims,
+        const int *ldimsdecl, double startval, double incrval)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>mo </B> <DD> The memory object to initialize
+
+<DT><B>ndim </B> <DD> number of dimensions for grid (between 1 and 3)
+
+<DT><B>gdims </B> <DD> size of the "global" grid
+
+<DT><B>lstarts </B> <DD> index in the global grid of the start of this subgrid
+
+<DT><B>loffsets </B> <DD> start of subcube to set within the local grid
+
+<DT><B>ldims </B> <DD> size of the "local" grid
+
+<DT><B>ldimsdecl </B> <DD> declared size of the local grid
+
+<DT><B>startval </B> <DD> initial value for grid
+
+<DT><B>incrval </B> <DD> increment each value by this ammount
+</DL>
+<P>
+<H2>Notes</H2>
+This gives a more detailed description of the meaning of the input
+parameters.
+<P>
+Initialize values for an n-dimensional mesh, with values
+The global mesh starts at (0,0,0) and has sizes (gdims[0],gdims[1],gdims[2])
+The local mesh, corresponding to the memory at mo-&gt;memptr, has
+"declared" sizes ldimsdecl[0..2] and starts at lstarts[0..2] in the
+global mesh. The subcube to set (itself a subcube of the memory in mo)
+starts at loffset[0..2] (relative to the begining of the subcube and
+has size ldims[0..2].
+<P>
+ldimsdecl and loffsets allow defining the subcube with a halo.
+Typically, if there is no halo, then ldims == ldimsdecl and loffsets == 0
+<P>
+There are two natural choices for lstarts.
+1. The coords in the global mesh of the [0,0,0] element of the subcube
+2. The coords in the global mesh of the loffset element of the subcube
+These routines assume the second choice. This is convenient for working
+with overlapping meshes with halo resions.
+<P><B>Location:</B>mem.c<P>
+</BODY></HTML>

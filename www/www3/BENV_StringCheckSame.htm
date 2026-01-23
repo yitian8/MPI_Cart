@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_StringCheckSame</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_StringCheckSame">BENV_StringCheckSame</H1>
+Check that a string is the same on all processes in comm 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_StringCheckSame(MPI_Comm comm, const char *str, int *flag)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes
+
+<DT><B>str  </B> <DD> String to compare
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>flag </B> <DD> true (1) if all are the same, 0 otherwise
+</DL>
+<P>
+<P><B>Location:</B>mstring.c<P>
+</BODY></HTML>

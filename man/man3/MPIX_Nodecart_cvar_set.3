@@ -1,0 +1,23 @@
+.TH MPIX_Nodecart_cvar_set 3 "11/16/2025" " " ""
+.SH NAME
+MPIX_Nodecart_cvar_set \-  MPI-style cvar support for nodecart routines 
+.SH SYNOPSIS
+.nf
+void MPIX_Nodecart_cvar_set(const char *name, int value)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B name 
+- Name of parameter
+.PD 1
+.PD 0
+.TP
+.B value 
+- Value for parameter
+.PD 1
+
+.SH NOTES
+The only name support is 
+.I debug
+, and the values can be zero or one.

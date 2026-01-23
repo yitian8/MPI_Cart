@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescNodefirst</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescNodefirst">BENV_HwdescNodefirst</H1>
+convert hwdesc coordinates to a rank 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescNodefirst(int nl, const int coords[], const int sizes[],
+                       int order)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>nl </B> <DD> Number of value (levels) in the coordinates
+
+<DT><B>coords </B> <DD> HW corrdinates given as <tt>nl</tt> values
+
+<DT><B>sizes </B> <DD> Values in <tt>coords</tt>[i] are between 0 and <tt>sizes[i]-1
+</tt>
+<DT><B>order </B> <DD> Order of coordinates. Currently ignored, but could change the order
+</DL>
+<P>
+<H2>Return value</H2>
+The rank of this process with respect to the hw coordinates
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

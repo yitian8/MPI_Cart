@@ -1,0 +1,38 @@
+.TH BENV_NtestInit 3 "1/10/2026" " " ""
+.SH NAME
+BENV_NtestInit \-  Create and initialize an ntext context 
+.SH SYNOPSIS
+.nf
+ntestctx_t *BENV_NtestInit(MPI_Comm comm)
+.fi
+.SH INPUT PARAMETER
+.PD 0
+.TP
+.B comm 
+- Communicator of processes that will share the values in this context
+.PD 1
+
+.SH RETURN VALUE
+Pointer to an 
+.I ntestctx_t
+that can be used with the other Ntest routines
+
+.SH NOTES
+The Ntest routines estimate the number of times to repeat a test to ensure
+that the measured time is long enough to be accurate. It is based on a simple
+time estimate involving two terms - 
+.I T=s + r n
+, where 
+.I n
+is the number
+of elements and 
+.I s
+and 
+.I r
+are parameters in the timing model. By default,
+this is initialized for internode communication on a high performance
+network.
+
+.SH SEE ALSO
+BENV_NtestGetVal, BENV_NtestTimeEst, BENV_NtestInitInto, BENV_NtestSaveInfo,
+BENV_NtestPrintInfo, BENV_NtestArg, BENV_NtestPrintUsage, BENV_NtestFree

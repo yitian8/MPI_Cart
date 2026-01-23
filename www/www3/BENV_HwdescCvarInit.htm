@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescCvarInit</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescCvarInit">BENV_HwdescCvarInit</H1>
+Initialize the control variables for the hwdesc routines from environment variables 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescCvarInit(void)
+</PRE>
+<H2>Environment Variables</H2>
+<DL>
+<DT><B>BENV_HWDESC_DEBUG </B> <DD> Enable debugging of node info
+
+<DT><B>BENV_HWDESC_DEBUG_PPN </B> <DD> Processes per node
+
+<DT><B>BENV_HWDESC_DEBUG_SPN </B> <DD> Sockets (packages) per node
+
+<DT><B>BENV_HWDESC_DEBUG_NUMA </B> <DD> Numa domains per socket
+
+<DT><B>BENV_HWDESC_DEBUG_FROM_CVAR </B> <DD> Debug creation of hwdescCtx_t using cvar values
+
+<DT><B>BENV_HWDESC_ADDNODENAME </B> <DD> If TRUE or true, add the node name in printing an
+hwdesc structure
+</DL>
+<P>
+<H2>Notes</H2>
+This routine should only be called once. If called again, it returns without
+performing any action.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

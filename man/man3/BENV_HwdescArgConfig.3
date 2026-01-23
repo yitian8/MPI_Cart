@@ -1,0 +1,33 @@
+.TH BENV_HwdescArgConfig 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescArgConfig \-  Configure argument names for Hwdesc 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescArgConfig(const char *arg, const char *newname)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B arg 
+- String matching defined names. See below
+.PD 1
+.PD 0
+.TP
+.B newname 
+- String with replacement argument name
+.PD 1
+
+.SH NOTES
+The known argument names are
+.nf
+pm    - process map; default is "-pm"
+no_pm - no process map; default is "-no-pm"
+pname - process map file name; define is "-pname"
+policy - scheduler policy
+numnodes - For debugging, number of nodes
+numsocks - For debugging, number of sockets per node
+numnumas - For debugging, number of numa regions per socket
+.fi
+
+Because scheduler policy and debug options are not always desired,
+these use a separate set of routines to process the arguments.

@@ -1,0 +1,53 @@
+This is version 2 of the nodecart code. It will replace noede cart once
+it is complete and tested. This version makes use of the common hwdesc
+routines, among others.
+
+Algorithm:
+1) Get HW node topology, in the form of a pair of tuples:
+   (node#, socket(package)#, numa#) and (#nodes, #sockets, #numa regions)
+   Part of this is checking that all nodes have the same values for #sockets
+   and #numa regions.  If this is not true, take 1 as the #.
+   Each node must have the same number of processes.
+
+   The index into the tuple is called the level - level 0 the node, level 1
+   the socket/package, etc.
+
+   Note: May have more levels - e.g., separate cache levels. The
+   algorithm must handle an arbitray number of levels.
+
+   In addition, some flexiblity is allowed - the levels have to
+   conform, but for nodes that have fewer levels defined (e.g., only
+   node and socket, while others have node, socket, and numa), as long
+   as the ones that have numa are the same, the definition can be
+   extended to all nodes (since it doesn't matter to the layout of
+   processes).
+
+2) Determine a decomposition for each level, with the same dimentionality
+   as requested cartesian grid.
+   Note that various permutations of the decompositions are possible;
+   should consider different options (e.g., try to balance in
+   different directions).
+
+   Because systems are usually weakest at the coarser-grain level
+   (e.g., lowest bandwidth per process at the node level), start the
+   decomposition at the nodes and work down, recursively defining the
+   decomposition.
+
+   Determine the coordinates in this decomposition of the current
+   process based on the coordinate tuple (from 1) on each level. Note
+   there are two major choices - is the decomposition column/row major
+   - that is, first/last index varies fastest. (C is row/last and
+   Fortran is column/first).
+
+3) Compute a cannonical rank for the process based on the coordinates
+   and decompositions.
+   In each dimension, compute the cannonical index in that dimension.
+   To do that, first compute the index in each dimension for each
+   level. Then combine by multiplying by the product of sizes in this
+   dimension for the lower levels, and then add.
+
+   Finally, combine the indices in each dimension to form the
+   cannonical rank.
+
+4) Comm_split with the cannonical rank.
+

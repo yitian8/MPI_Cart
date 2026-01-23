@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_DebugFromEnv</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_DebugFromEnv">BENV_DebugFromEnv</H1>
+Get true/false value from the environment 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_DebugFromEnv(const char *rootname, const char *subname,
+                     int *debugval)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>rootname </B> <DD> used to form the environment variable name
+
+<DT><B>subname </B> <DD> If non-null, used to form the environment variable name
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>debugval </B> <DD> 1 if environment variable has value true or yes (any case), 0
+if environment variable has value false or no (any case). Unchanged otherwise
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 1 if a value (either true or false) is found, 0 if not found, and -1
+on an error, such as the environment variable is defined, but the value is not
+recognized.
+<P>
+<H2>Notes</H2>
+The environment variable name is constructed from the <tt>rootname</tt> and <tt>subname
+</tt>if present. If only the <tt>rootname</tt> is present, the varaiable name is
+<tt>BENV_rootname_DEBUG</tt>. If the subname is also present, the environment
+variable name is <tt>BENV_rootname_DEBUG_subname</tt>.
+<P><B>Location:</B>dbg.c<P>
+</BODY></HTML>

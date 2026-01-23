@@ -1,0 +1,26 @@
+.TH BENV_HwdescParmInit 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescParmInit \-  Initialize an 
+.I hwdescParms_t
+structure 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescParmInit(hwdescParms_t *hwparm)
+.fi
+.SH OUTPUT PARAMETER
+.PD 0
+.TP
+.B hwparm 
+- Initialized 
+.I hwdescParms_t
+structure
+.PD 1
+
+.SH NOTES
+Returns 0 on success. Does 
+.B not
+use values from the environment to initialize
+the structure.
+
+.SH SEE ALSO
+BENV_HwdescParmInitFromEnv

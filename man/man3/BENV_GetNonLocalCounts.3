@@ -1,0 +1,104 @@
+.TH BENV_GetNonLocalCounts 3 "9/18/2025" " " ""
+.SH NAME
+BENV_GetNonLocalCounts \-  Determine what communication is notlocal to a given communicator 
+.SH SYNOPSIS
+.nf
+int BENV_GetNonLocalCounts(MPI_Comm comm, int nr, const int ranks[],
+MPI_Comm localcomm, int *nlocal, int *nnonlocal,
+int **localranks, int **nonlocalranks)
+.fi
+
+Given a communicator, ranks within that communicator, and a 
+.I local
+communicator, return the number and ranks of communication within and not within that local communicator
+
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of communicating processes
+.PD 1
+.PD 0
+.TP
+.B nr 
+- Number of communicating process (number of entries in 
+.I ranks
+)
+.PD 1
+.PD 0
+.TP
+.B ranks 
+- Ranks of processes that the calling process communicates with; ranks are in 
+.I comm
+
+.PD 1
+.PD 0
+.TP
+.B localcomm 
+- Communicator of local processes. Output results are with respect to this communicator
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B nlocal 
+- Number of ranks in 
+.I ranks
+that refer to processes in 
+.I localcomm
+
+.PD 1
+.PD 0
+.TP
+.B nnonlocal 
+- Number of ranks in 
+.I ranks
+that refer to processes not in 
+.I localcomm
+
+.PD 1
+.PD 0
+.TP
+.B localranks 
+- If both 
+.I localranks
+and 
+.I nonlocalranks
+are non-null,
+returns an integer array of length 
+.I nlocal
+with the ranks from 
+.I ranks
+that correspond to processes in 
+.I localcomm
+
+.PD 1
+.PD 0
+.TP
+.B nonlocalranks 
+- If both 
+.I localranks
+and 
+.I nonlocalranks
+are non-null,
+returns an integer array of length 
+.I nnonlocal
+with the ranks from 
+.I ranks
+that correspond to processes not in 
+.I localcomm
+\&.
+
+.PD 1
+
+.SH NOTES
+This routine is local. If 
+.I *nlocal
+is 0, 
+.I localranks
+will be NULL.
+If 
+.I *nnonlocal
+is 0, 
+.I nonlocalranks
+will be NULL.

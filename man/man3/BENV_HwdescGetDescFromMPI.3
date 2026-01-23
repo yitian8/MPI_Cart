@@ -1,0 +1,36 @@
+.TH BENV_HwdescGetDescFromMPI 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescGetDescFromMPI \-  Using MPI, get information on the HW hierarchy 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescGetDescFromMPI(MPI_Comm comm, hwdescCtx_t **hwc)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of processes
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B hwc 
+- Pointer to hwdescCtx_t describing the hardware hierarchy
+.PD 1
+
+.SH NOTES
+While this routine returns only the local information for the calling rank,
+it is a collective call over 
+.I comm
+, and it includes information about
+processes that are part of the same level of hierarchy, such as processes
+with part of the same node.
+
+This routine takes advantage of MPI Version of 4 or greater. For earlier
+versions of MPI, a simplified hardware heirarchy is returned.
+
+.SH SEE ALSO
+Routines to determine hardware description and process/thread assignment are
+available and can be used to update an 
+.I hwdescCtx_t

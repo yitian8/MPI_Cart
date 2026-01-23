@@ -1,0 +1,21 @@
+.TH BENV_NtestTimeEst 3 "1/10/2026" " " ""
+.SH NAME
+BENV_NtestTimeEst \-  Return the time estimate for an ntest run 
+.SH SYNOPSIS
+.nf
+double BENV_NtestTimeEst(ntestctx_t *ctx, int len)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B ctx 
+- ntest context
+.PD 1
+.PD 0
+.TP
+.B len 
+- length parameter for ntest time estimate
+.PD 1
+
+.SH RETURN VALUE
+Returns the time that was estimated that each test would take

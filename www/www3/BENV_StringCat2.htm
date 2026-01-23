@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_StringCat2</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_StringCat2">BENV_StringCat2</H1>
+Concatenate two strings 
+<H2>Synopsis</H2>
+<PRE>
+char *BENV_StringCat2(const char *s1, const char *s2)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>s1 </B> <DD> First string (null terminated)
+
+<DT><B>s2 </B> <DD> Second string (null terminated)
+</DL>
+<P>
+<H2>Return Value</H2>
+Concatenation of <tt>s1</tt> and <tt>s2</tt>, with storage allocated with <tt>malloc</tt>. Returns
+<tt>NULL</tt> if allocation fails.
+<P><B>Location:</B>misc.c<P>
+</BODY></HTML>

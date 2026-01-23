@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_ScanScaledInt</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_ScanScaledInt">BENV_ScanScaledInt</H1>
+Read an int from a string, which may be follwed a modifier for k or m 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_ScanScaledInt(const char **str, int usepwr2, int *err)
+</PRE>
+<H2>Input parameter</H2>
+<DL>
+<DT><B>usepwr2 </B> <DD> If true, modifiers always imply power of 2 (e.g., 1024 instead of
+1000 for k)
+</DL>
+<P>
+<H2>Input/output parameter</H2>
+<DL>
+<DT><B>str </B> <DD> pointer the the string on imput. On output, pointer to the next
+character after those processed
+</DL>
+<P>
+<H2>Output parameter</H2>
+<DL>
+<DT><B>err </B> <DD> 0 on success, non-zero on failure
+</DL>
+<P>
+<H2>Return value</H2>
+Returns the integer value of the scanned string
+<P>
+<H2>Notes</H2>
+Scan an int, which may be followed by a scaling. Valid scalings are
+<PRE>
+   k or K             1000
+   ki, Ki, kI, or KI  1024
+   m or M             1000000
+   mi, Mi, mI, or MI  1048576   (=1024*1024)
+</PRE>
+
+If the argument <tt>usepwr2</tt> is true, then the scaling is 1024 for k or K and
+1048576 for m or M. Update the passed argument to point to the next character.
+<P><B>Location:</B>getsizes.c<P>
+</BODY></HTML>

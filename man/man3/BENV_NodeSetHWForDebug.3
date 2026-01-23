@@ -1,0 +1,22 @@
+.TH BENV_NodeSetHWForDebug 3 "12/16/2025" " " ""
+.SH NAME
+BENV_NodeSetHWForDebug \-  Create a hardware hierarchy description for debugging 
+.SH SYNOPSIS
+.nf
+void BENV_NodeSetHWForDebug(int wsize)
+.fi
+.SH INPUT PARAMETER
+.PD 0
+.TP
+.B wsize 
+- Number of available processes
+.PD 1
+
+.SH NOTES
+Create a multi-node hierarchy even when there isn't one, such as for testing
+on a single node or on a laptop. This allows testing with hardware
+configurations that are not easily available. These values allow testing for
+modest numbers of processes.
+
+.SH TODO
+Allow more complex hierarchies, including sockets and numa regions.

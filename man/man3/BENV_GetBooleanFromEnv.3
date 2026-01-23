@@ -1,0 +1,40 @@
+.TH BENV_GetBooleanFromEnv 3 "12/17/2025" " " ""
+.SH NAME
+BENV_GetBooleanFromEnv \-  Get a boolean value from an environment variable 
+.SH SYNOPSIS
+.nf
+int BENV_GetBooleanFromEnv(const char *envname, int *value)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B envname 
+- Name of environment variable
+.PD 1
+
+.SH OUTPUT PARAMETER
+.PD 0
+.TP
+.B val 
+- Value of the environment variable, interpreted as an boolean.
+.PD 1
+
+.SH RETURN VALUE
+Returns 0 on success and non-zero on failure. A value of 
+.I 1
+means the
+environment variable is undefined. Any other value indicates that the
+environment variable is defined but has an unrecognized value.
+
+.SH NOTES
+Provided to combine checking for a value as well as correctness of the
+argument value. True values may be 
+.I true
+or 
+.I yes
+in any case; false
+values may be 
+.I false
+or 
+.I no
+in any case.

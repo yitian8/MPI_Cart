@@ -1,0 +1,22 @@
+Example applications
+
+meshexample
+sweepgpu
+sweep
+
+
+# Consider (subdirectory)
+stencil (3d)
+    Decomposition
+        Options: Cart_create, user-defined, Ncart_create
+    Datatypes for patches
+        Options:
+    Initial data (read data or set values)
+    Halo exchange
+        Options: p2p, coll, nbrcoll, rma
+        ? nonblocking version with edges separate
+    Sweep
+        Options: loops, threaded, possible GPU
+	Option for separate loops over interior/edges
+    Final output (and output of results)
+    For testing, comparison to standard solution (read data)

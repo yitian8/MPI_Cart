@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_NtestInit</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_NtestInit">BENV_NtestInit</H1>
+Create and initialize an ntext context 
+<H2>Synopsis</H2>
+<PRE>
+ntestctx_t *BENV_NtestInit(MPI_Comm comm)
+</PRE>
+<H2>Input Parameter</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes that will share the values in this context
+</DL>
+<P>
+<H2>Return value</H2>
+Pointer to an <tt>ntestctx_t</tt> that can be used with the other Ntest routines
+<P>
+<H2>Notes</H2>
+The Ntest routines estimate the number of times to repeat a test to ensure
+that the measured time is long enough to be accurate. It is based on a simple
+time estimate involving two terms - <tt>T=s + r n</tt>, where <tt>n</tt> is the number
+of elements and <tt>s</tt> and <tt>r</tt> are parameters in the timing model. By default,
+this is initialized for internode communication on a high performance
+network.
+<P>
+<H2>See also</H2>
+BENV_NtestGetVal, BENV_NtestTimeEst, BENV_NtestInitInto, BENV_NtestSaveInfo,
+BENV_NtestPrintInfo, BENV_NtestArg, BENV_NtestPrintUsage, BENV_NtestFree
+<P><B>Location:</B>ntest.c<P>
+</BODY></HTML>

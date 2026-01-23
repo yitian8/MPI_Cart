@@ -1,0 +1,24 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_PerRankFilename</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_PerRankFilename">BENV_PerRankFilename</H1>
+Create a file name that contains the process rank 
+<H2>Synopsis</H2>
+<PRE>
+const char *BENV_PerRankFilename(const char *pattern, MPI_Comm comm)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>pattern </B> <DD> Format string with a single %d field
+
+<DT><B>comm    </B> <DD> Communicator from which process rank is taken
+</DL>
+<P>
+<H2>Return Value</H2>
+String created from the pattern, with the rank in <tt>comm</tt> replacing the %d in the pattern. It is an error for the pattern to not contain exactly one %d field.
+<P><B>Location:</B>fname.c<P>
+</BODY></HTML>

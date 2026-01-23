@@ -1,0 +1,21 @@
+.TH BENV_SeqEnd 3 "12/9/2025" " " ""
+.SH NAME
+BENV_SeqEnd \-  End a sequential section 
+.SH SYNOPSIS
+.nf
+void BENV_SeqEnd(MPI_Comm comm)
+.fi
+.SH INPUT PARAMETER
+.PD 0
+.TP
+.B comm 
+- Communicator of all processes involved in sequential section
+.PD 1
+
+.SH NOTES
+This is a collective routine over all processes in 
+.I comm
+
+
+.SH SEE ALSO
+BENV_SeqBegin

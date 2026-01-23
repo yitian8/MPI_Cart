@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescGetDescFromShared</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescGetDescFromShared">BENV_HwdescGetDescFromShared</H1>
+Create a description of the node hardware by using infomration on shared memory 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescGetDescFromShared(MPI_Comm comm, hwdescCtx_t **hwc)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>hwc </B> <DD> Pointer to hwdescCtx_t describing the hardware hierarchy
+</DL>
+<P>
+<H2>Notes</H2>
+This routine used the <tt>MPI_COMM_TYPE_SHARED</tt> split type to determine a two-level hierarchy of processes, with <tt>comm</tt> as the top level and the communicator from <tt>MPI_Comm_split_type</tt> with that type providing the second level.
+<P><B>Location:</B>nodeinfo.c<P>
+</BODY></HTML>

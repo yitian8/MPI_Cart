@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescArg</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescArg">BENV_HwdescArg</H1>
+Process command line arguments for HW description routines 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescArg(int argc, char **argv, int *argcnt, const char *prefix,
+                  hwdescParms_t *parms)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>argc </B> <DD> Argument count
+
+<DT><B>argv </B> <DD> Argument vector
+
+<DT><B>prefix </B> <DD> Arguments have this prefix; may be null. See below
+</DL>
+<P>
+<H2>Input/output Parameter</H2>
+<DL>
+<DT><B>argcnt </B> <DD> pointer to the index of the current argument. Will be updated
+if an hwdesc parameter is found by the number of values read, not counting
+the argument itself.
+
+<DT><B>parms </B> <DD> pointer to an <tt>hwdescParms_t</tt> object that is updated based on any
+arguments found.
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 1 if an argument was found, 0 if not, and -1 on an error in the
+argument.
+<P>
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

@@ -1,0 +1,30 @@
+.TH BENV_NtestPrintInfo 3 "1/10/2026" " " ""
+.SH NAME
+BENV_NtestPrintInfo \-  Print information about ntest 
+.SH SYNOPSIS
+.nf
+int BENV_NtestPrintInfo(FILE *fp, ntestctx_t *ctx, int nmsgs,
+const int msgsizes[])
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B fp 
+- file pointer for output
+.PD 1
+.PD 0
+.TP
+.B ctx 
+- ntest context
+.PD 1
+.PD 0
+.TP
+.B nmsgs 
+- Number of distinct test (message) sizes
+.PD 1
+.PD 0
+.TP
+.B msgsizes 
+- Size of each test. There are nmsgs values in this array
+.PD 1
+

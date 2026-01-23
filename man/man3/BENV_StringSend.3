@@ -1,0 +1,35 @@
+.TH BENV_StringSend 3 "8/11/2025" " " ""
+.SH NAME
+BENV_StringSend \-  Send a string to another process using MPI Send 
+.SH SYNOPSIS
+.nf
+int BENV_StringSend(const char *s, int dest, int tag, MPI_Comm comm)
+.fi
+.SH INPUT PARMETERS
+.PD 0
+.TP
+.B s 
+- String to send. Must be null terminated
+.PD 1
+.PD 0
+.TP
+.B dest 
+- Rank of destination process
+.PD 1
+.PD 0
+.TP
+.B tag  
+- Message tag
+.PD 1
+.PD 0
+.TP
+.B comm 
+- Communicator for message
+.PD 1
+
+.SH NOTES
+This routine sends a null-terminated string of arbitrary length to another
+process. Blocking 
+.I MPI_Send
+is used.  If message isolation is needed,
+the user should create a separate communicator.

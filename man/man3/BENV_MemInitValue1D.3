@@ -1,0 +1,45 @@
+.TH BENV_MemInitValue1D 3 "12/9/2025" " " ""
+.SH NAME
+BENV_MemInitValue1D \-  Simplified initialization for Memory Objects 
+.SH SYNOPSIS
+.nf
+int BENV_MemInitValue1D(MemObj_t *mo, int gsize, int lstart, int loffset,
+int lsize, double startval, double incrval)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B mo 
+- Memory object to initialize
+.PD 1
+.PD 0
+.TP
+.B gsize 
+- size of the "global" 1D grid
+.PD 1
+.PD 0
+.TP
+.B lstart 
+- index in the global grid of the start of this 1D subgrid
+.PD 1
+.PD 0
+.TP
+.B loffset 
+- start of subcube to set within the local grid
+.PD 1
+.PD 0
+.TP
+.B lsize 
+- size of the "local" grid
+.PD 1
+.PD 0
+.TP
+.B startval 
+- initial value for grid
+.PD 1
+.PD 0
+.TP
+.B incrval 
+- increment each value by this ammount
+.PD 1
+

@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescArgCore</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescArgCore">BENV_HwdescArgCore</H1>
+Process the core command line arguments for Hwdesc 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescArgCore(int argc, char **argv, int *argcnt, const char *prefix,
+                      int *printMap, const char **mapname)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>argc </B> <DD> Argument count
+
+<DT><B>argv </B> <DD> Argument vector
+
+<DT><B>prefix </B> <DD> Arguments have this prefix; may be null. See below
+</DL>
+<P>
+<H2>Input/output Parameters</H2>
+<DL>
+<DT><B>argcnt </B> <DD> pointer to the index of the current argument. Will be updated
+if an hwdesc parameter is found by the number of values read, not counting
+the argument itself.
+
+<DT><B>printMap </B> <DD> Flag indicating if the process map should be output
+
+<DT><B>mapname </B> <DD> Allocated string containing the name of a file for the process map
+</DL>
+<P>
+<H2>Return value</H2>
+Returns 1 if an argument was found, 0 if not, and -1 on an error in the
+argument.
+<P>
+<H2>Notes</H2>
+The parameter names may be modified with <tt>BENV_HwdescArgConfig</tt>. If <tt>prefix
+</tt>is not null, then arguments <em>must</em> have the prefix in their name. E.g., if
+prefix is <tt>-hw</tt> and the default name are used, then the value argument names
+are <tt>-hw-pm</tt>, <tt>-hw-no-pm</tt>, and <tt>-hw-pname</tt>.
+<P>
+<H2>See also</H2>
+BENV_HwdescArg
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

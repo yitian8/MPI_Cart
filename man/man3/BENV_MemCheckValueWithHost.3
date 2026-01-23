@@ -1,0 +1,17 @@
+.TH BENV_MemCheckValueWithHost 3 "12/9/2025" " " ""
+.SH NAME
+BENV_MemCheckValueWithHost \-  Check the values of memory object on the host 
+.SH SYNOPSIS
+.nf
+int BENV_MemCheckValueWithHost(MemObj_t *mo, int ndim, const int *gdims,
+const int *lstarts, const int *loffsets, const int *ldims,
+const int *ldimsdecl, double startval, double incrval)
+.fi
+.SH INPUT PARAMETERS
+
+.SH NOTES
+Moves data to the host and uses the 
+.I MEMOBJ_MALLOC
+version to check the data.
+This allows the user to rely only on code that runs on the host to perform
+checks (and with the corresponing init code, the initialization).

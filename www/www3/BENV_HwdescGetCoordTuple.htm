@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_HwdescGetCoordTuple</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_HwdescGetCoordTuple">BENV_HwdescGetCoordTuple</H1>
+Given an HW desc, return a coordinate tuple for this process. 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_HwdescGetCoordTuple(MPI_Comm comm, hwdescCtx_t *hwc, int maxlevel,
+                           int coords[], int sizes[], int *nlevels)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>comm </B> <DD> Communicator of processes. Should be the same as used to create hw
+
+<DT><B>hwc   </B> <DD> HW description
+
+<DT><B>maxlevel </B> <DD> size of coords and sizes; the maximum number of elements
+in the output tuples coords and sizes
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>coords </B> <DD> Coordinate of this process at each level
+
+<DT><B>sizes  </B> <DD> Size of this level (e.g., coordinates range from 0 to
+
+<DT><B>nlevels </B> <DD> Number of levels, i.e., number of elements in the tuple
+size-1)
+</DL>
+<P>
+<H2>Notes</H2>
+This routine is collective over <tt>comm
+</tt>
+<P>
+OPTION: could optionally provide pointers to names at each level.
+<P>
+The most likely use is with <tt>comm == hw[0].comm == MPI_COMM_WORLD</tt>.
+<P><B>Location:</B>hwdescutil.c<P>
+</BODY></HTML>

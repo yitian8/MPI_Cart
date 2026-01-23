@@ -1,0 +1,42 @@
+.TH BENV_StringConcatFree 3 "8/11/2025" " " ""
+.SH NAME
+BENV_StringConcatFree \-  Concatenate two strings and return the result 
+.SH SYNOPSIS
+.nf
+const char *BENV_StringConcatFree(const char *s1, const char *s2)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B s1 
+- First string. May be the null string. If not null, must be null
+terminated.
+.PD 1
+.PD 0
+.TP
+.B s2 
+- Second string. May be the null string. If not null, must be null
+terminated.
+.PD 1
+
+.SH RETURN VALUE
+A null terminated string containting the concatenation of 
+.I s1
+and 
+.I s2
+\&.
+
+If 
+.I s1
+and 
+.I s2
+are both null, an empty string (a single null terminator)
+is returned. On error, a null is returned.
+
+.SH NOTES
+.I s1
+and 
+.I s2
+are freed with 
+.I free
+if non-null.

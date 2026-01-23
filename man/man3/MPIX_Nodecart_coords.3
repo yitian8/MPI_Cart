@@ -1,0 +1,37 @@
+.TH MPIX_Nodecart_coords 3 "10/9/2024" " " ""
+.SH NAME
+MPIX_Nodecart_coords \-  Determines process coords in Cartesian topology given rank in group 
+.SH SYNOPSIS
+.nf
+int MPIX_Nodecart_coords(MPI_Comm comm, int rank, int maxdims, int coords[])
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- communicator with Cartesian structure (handle)
+.PD 1
+.PD 0
+.TP
+.B rank 
+- rank of a process within group of 
+.I comm
+(integer)
+.PD 1
+.PD 0
+.TP
+.B maxdims 
+- length of vector 
+.I coords
+in the calling program (integer)
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B coords 
+- integer array (of size 
+.I ndims
+) containing the Cartesian
+coordinates of specified process (integer)
+.PD 1

@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_RstringToArrayOLD</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_RstringToArrayOLD">BENV_RstringToArrayOLD</H1>
+Return an array of integers from a string describing a range of integers 
+<H2>Synopsis</H2>
+<PRE>
+int *BENV_RstringToArrayOLD(char *rstring, int *nsizes)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>rstring </B> <DD> String containing a list of ranges (see below)
+</DL>
+<P>
+<H2>Output Parameter</H2>
+<DL>
+<DT><B>nsizes </B> <DD> number of values returned
+</DL>
+<P>
+<H2>Return value</H2>
+Pointer to an array, allocated with <tt>malloc</tt>, containing the integers
+On error, <tt>nsizes == -1</tt> and the return value is <tt>NULL</tt>.
+The user should <tt>free(ptr)</tt> where <tt>ptr</tt> is the value returned by this routine.
+<P>
+<H2>Notes</H2>
+This routine looks a string representing a list, where
+where <tt>list</tt> may be either a comma-separated list of values or a range with
+an optional stride.  Specifically,
+<PRE>
+   a,b,...,c (comma separated list)
+   a:b or a:b:c (range with additive stride)
+   a:b*c (range with multiplicative stride)
+   a:b*c+d:n (range with multiplicative stride, with arithmetic
+              distribution around points: that is, take the values from
+              a:b*c and add (-nd, -(n-1)d,... -d, d, ..., nd) points,
+              staying within the interval [a,b]
+</PRE>
+
+Here, <tt>a</tt> and <tt>b</tt> may have postfix <tt>k</tt> or <tt>K</tt> for times 1024 and <tt>m</tt> or <tt>M
+</tt>for times 1024*1024.
+<P><B>Location:</B>getsizes.c<P>
+</BODY></HTML>

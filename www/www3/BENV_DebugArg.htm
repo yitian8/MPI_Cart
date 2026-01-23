@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_DebugArg</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_DebugArg">BENV_DebugArg</H1>
+Look for debug options 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_DebugArg(int argc, char **argv, int *argcnt,
+                 const char *name, int *val)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>argc </B> <DD> Argument count
+
+<DT><B>argv </B> <DD> Argument vector
+
+<DT><B>name </B> <DD> Arguments have this prefix; may be null. See below
+</DL>
+<P>
+<H2>Input/output Parameters</H2>
+<DL>
+<DT><B>argcnt </B> <DD> pointer to the index of the current argument. Will be updated
+if an hwdesc parameter is found by the number of values read, not counting
+the argument itself.
+
+<DT><B>val </B> <DD> Incremented by one if <tt>-debug name</tt> seen
+</DL>
+<P>
+<H2>Notes</H2>
+This provides common processing for arguments of the form <tt>-debug name</tt>,
+where <tt>name</tt> is the argument above. Each occurance increments the value
+pointed at by <tt>val</tt>, and for <tt>-debugrank n</tt>, where <tt>n</tt> is the rank in
+<tt>MPI_COMM_WORLD</tt> that designates which process should generate debug output.
+<P>
+Seealso: BENV_DebugArgClass, BENV_DebugArgRank
+<P><B>Location:</B>dbg.c<P>
+</BODY></HTML>

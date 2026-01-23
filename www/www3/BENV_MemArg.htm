@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>BENV_MemArg</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="BENV_MemArg">BENV_MemArg</H1>
+Convenience routine to get memory type from command line 
+<H2>Synopsis</H2>
+<PRE>
+int BENV_MemArg(int argc, char **argv, int *argcnt, MemObj_type *mtype)
+</PRE>
+<H2>Input Parameters</H2>
+<DL>
+<DT><B>argc </B> <DD> Argument count
+
+<DT><B>argv </B> <DD> Argument vector. Typically, <tt>argc</tt> and <tt>argv</tt> are the values from
+<tt>main
+</tt>
+</DL>
+<P>
+<H2>In/Out Parameters</H2>
+<DL>
+<DT><B>argcnt </B> <DD> Pointer to the index in <tt>argv</tt> of the current argument. If
+an argument is recognized, this index is incremented.
+</DL>
+<P>
+<H2>Output Parameters</H2>
+<DL>
+<DT><B>mtype </B> <DD> The requested memory type if found in the command line.
+</DL>
+<P>
+<H2>Notes</H2>
+The available memory types depend on how the benv package was configured.
+<tt>malloc</tt> is always available. Other options include <tt>cuda</tt>, <tt>HIP</tt>, and <tt>scyl
+</tt>The command line option is <tt>-memtype
+<P><B>Location:</B>mem.c<P></tt>
+</BODY></HTML>

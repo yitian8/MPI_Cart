@@ -1,0 +1,89 @@
+.TH BENV_HwdescGetDescGeneral 3 "12/22/2025" " " ""
+.SH NAME
+BENV_HwdescGetDescGeneral \-  Create an hwdescCtx using a selected method 
+.SH SYNOPSIS
+.nf
+int BENV_HwdescGetDescGeneral(MPI_Comm comm, int flags, hwdescParms_t *parms,
+hwdescCtx_t **hwc)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of processes
+.PD 1
+.PD 0
+.TP
+.B flags 
+- Flags that control which methods may be used to determine the
+output hardware description
+.PD 1
+.PD 0
+.TP
+.B parms 
+- 
+.I hwdescParms_t
+structure with optional values that some methods
+require
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B hwc 
+- Pointer to hwdescCtx_t describing the hardware hierarchy
+.PD 1
+
+.SH NOTES
+This is a convenience routine that provides a single interface to
+different methods for creating an 
+.I hwdescCtx_t
+hardware context.
+This routine is collective over 
+.I MPI_COMM_WORLD
+\&.
+
+
+These values from the 
+.I parms
+argument are used.
+.PD 0
+.TP
+.B policy 
+- Used only for 
+.I BENV_HWDESC_USE_POLICY
+to provide the policy string.
+This is often determined from an enviroment variable.
+.PD 1
+.PD 0
+.TP
+.B nobjs 
+- Used to communicate some elements of the hardware that are needed
+to determine a decomposition when other methods are not available. The elements
+are
+.PD 1
+
+nobjs[0]: Number of nodes
+nobjs[1]: Number of sockets on a node
+nobjs[2]: Number of numa domains per socket
+
+
+The flag 
+.I BENV_HWDESC_USE_DEBUG
+is a special case. If this is provided,
+then there is an additional check made. First, if the value of flag is
+exactly 
+.I BENV_HWDESC_USE_DEBUG
+, then the debug method is used, using
+information passed in 
+.I parms
+\&.
+Otherwise, the environment variable
+.I BENV_HWDESC_GET_DEBUG
+is checked. Only if that value is 
+.I true
+or 
+.I yes
+(independent of letter case) is the debug method used. This choice is made
+to enable debug testing that is turned on only when the environment variable
+is set.

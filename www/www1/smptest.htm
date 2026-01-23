@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML3.2 EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" CONTENT="DOCTEXT">
+<TITLE>smptest</TITLE>
+</HEAD>
+<BODY BGCOLOR="FFFFFF">
+<H1 id="smptest">smptest</H1>
+Measure send/receive communication performance between multicore nodes 
+<H2>Arguments</H2>
+<DL>
+<DT><B>-sizes </B> <DD> Message sizes to use in testing. Can be a range, list, or arithmetic
+or geometric series
+
+<DT><B>-nprocs </B> <DD> Number of processes to use. Can be a range, list, or arithmetic or
+geometric series
+
+<P>
+<DT><B>-t </B> <DD> Run communication in all available OpenMP threads. Only available if
+OpenMP is available (otherwise, <tt>-t</tt> is not a valid argument)
+
+<DT><B>-nb </B> <DD> Use nonblocking rather than blocking communication
+
+<DT><B>-o fname </B> <DD> Output file name for performance data
+
+<DT><B>-pm </B> <DD> Print the process map (print map means??)
+
+<DT><B>-no</B> <DD> pm - Do not print process map
+
+<DT><B>-pname fname </B> <DD> Print the map to file fname
+
+<P>
+<DT><B>-olap </B> <DD> Test communication/computation overlap with a work array whose
+size is proportional to the message length
+
+<DT><B>-olapsize n </B> <DD> Work size is <tt>n</tt> time message length for computation
+
+<P>
+<DT><B>-ntrials n </B> <DD> Number of times to repeat each test
+
+<DT><B>-ntest</B> <DD> info - Write information on the <tt>ntest</tt> value used and the time that
+the tests took. This allows evaluation of how well the <tt>ntest</tt> estimation is
+working.
+
+<DT><B>-ntest</B> <DD> min n - Minumum number for ntest
+
+<DT><B>-ntest</B> <DD> max n - Maximum number for ntest
+
+<DT><B>-ntest</B> <DD> wt f - Multiple of <tt>wtick</tt> to use in estimating <tt>ntest
+</tt>
+<DT><B>-ntest</B> <DD> s f - Latency (in seconds) to use in estimating <tt>ntest
+</tt>
+<DT><B>-ntest</B> <DD> r f - Inverse bandwidth (in seconds/byte) to use in estimating <tt>ntest
+</tt>
+<DT><B>-ntest</B> <DD> wtick f - Value of clock tick to use instead of value from <tt>MPI_Wtick
+</tt>
+<P>
+<DT><B>-v </B> <DD> Turn on verbose messaging. Multiple <tt>-v</tt> options increase verbosity
+
+<DT><B>-d </B> <DD> Turn on debugging output
+
+<DT><B>-progress </B> <DD> Show progress while running test
+</DL>
+<P>
+<H2>Notes</H2>
+<P>
+<P>
+<H2>Reference</H2>
+An earlier version of this program was developed to explore the impact of
+having multiple threads or processes communicating at the same time between
+nodes, rather than a single process on each node.
+<P>
+Modeling MPI Communication Performance on SMP Nodes: Is it Time to Retire
+the Ping Pong Test
+William Gropp, Luke N. Olson, and Philipp Samfass
+EuroMPI <tt>16: Proceedings of the 23rd European MPI Users</tt> Group Meeting,
+September 2016, Pages 41–50
+https://dl.acm.org/doi/10.1145/2966884.2966919
+<P><B>Location:</B>smptest.c<P>
+</BODY></HTML>

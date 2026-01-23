@@ -1,0 +1,77 @@
+.TH BENV_NodeGetComms 3 "12/16/2025" " " ""
+.SH NAME
+BENV_NodeGetComms \-  Return communicators for nodes, sockets, etc. 
+.SH SYNOPSIS
+.nf
+int BENV_NodeGetComms(MPI_Comm comm, hwdescCtx_t **hwc)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B comm 
+- Communicator of processes for which to find the node and other
+communicators
+.PD 1
+.PD 0
+.TP
+.B maxdepth 
+- size (number of elements) of the hw array
+.PD 1
+
+.SH OUTPUT PARAMETERS
+.PD 0
+.TP
+.B hwc 
+- Pointer to hwdescCtx_t describing the hardware hierarchy
+.PD 1
+
+.SH SPECIAL FEATURES
+If the environment variable 
+.I BENV_NODEINFO_DEBUG
+is set to 
+.I true
+, this routine
+will ignore the hardware and return a decomposition of nodes based instead
+on the value 
+.I BENV_NODEINFO_DEBUG_PPN
+, which should be a string representing
+a positive integer. This is used to debug applications that depend on a
+decomposition into nodes without requiring that many physical nodes.
+
+.SH NOTES
+This is a convenience function that provides node, socket(package) and
+potentially additional information about the processes in a communicator.
+
+Using this information, a new communicator can be constructed that maps
+processes to nodes, sockets, and cores in any desired way, such as
+contiguous ranks on sockets, then nodes.
+
+/// Is this text useful anywhere, e.g., in hwdescutil.c?
+The entries of hw are
+.nf
+hw[0].comm - same as input comm
+hw[1].comm - communicator of processes on the same node
+hw[2].comm - communicator of processes on the same socket or other
+hardware region
+hw[3].comm - communicator of processes on the same memory region
+(potentially numaregion, e.g., cores sharing the same
+L2 cache)
+.fi
+
+The specifics of the entries will depend on the MPI implementation and
+the hardware environment
+
+.SH IMPLEMENTATION NOTES
+This routine prefers to use 
+.I BENV_HwdescGetDescFromMPI
+, which uses the
+.I MPI_COMM_TYPE_HW_UNGUIDED
+split type to create the hw array. If that
+is not available, or if it does not provide similarly useful data,
+then 
+.I MPI_COMM_TYPE_SHARED
+is used, along with attempts at determining
+core and socket.
+
+Not currently implemented is the use of hwloc to access information about
+the hardware configuration.

@@ -1,0 +1,23 @@
+.TH BENV_PerRankFilename 3 "6/18/2025" " " ""
+.SH NAME
+BENV_PerRankFilename \-  Create a file name that contains the process rank 
+.SH SYNOPSIS
+.nf
+const char *BENV_PerRankFilename(const char *pattern, MPI_Comm comm)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B pattern 
+- Format string with a single %d field
+.PD 1
+.PD 0
+.TP
+.B comm    
+- Communicator from which process rank is taken
+.PD 1
+
+.SH RETURN VALUE
+String created from the pattern, with the rank in 
+.I comm
+replacing the %d in the pattern. It is an error for the pattern to not contain exactly one %d field.

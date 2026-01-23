@@ -1,0 +1,40 @@
+.TH BENV_NodeCvarSet 3 "12/16/2025" " " ""
+.SH NAME
+BENV_NodeCvarSet \-  Set debugging control variables for node info routines 
+.SH SYNOPSIS
+.nf
+void BENV_NodeCvarSet(const char *name, int value)
+.fi
+.SH INPUT PARAMETERS
+.PD 0
+.TP
+.B name 
+- Name of cvar (valid are ppn, debug, sockets)
+.PD 1
+.PD 0
+.TP
+.B value 
+- Value for cvar
+.PD 1
+
+.SH VALID CVAR NAMES
+.PD 0
+.TP
+.B debug 
+- If true, enable debugger
+.PD 1
+.PD 0
+.TP
+.B ppn 
+- Processes per node
+.PD 1
+.PD 0
+.TP
+.B sockets 
+- Sockets (packages) per node
+.PD 1
+.PD 0
+.TP
+.B numa 
+- NUMA regions per socket
+.PD 1
