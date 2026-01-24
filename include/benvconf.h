@@ -16,10 +16,10 @@
 #define FC_FUNC_(name,NAME) name ## _
 
 /* Has MPI split type for HW */
-#define HAS_MPI_COMM_TYPE_HW_UNGUIDED 1
+/* #undef HAS_MPI_COMM_TYPE_HW_UNGUIDED */
 
 /* Has MPI_COMM_TYPE_SHARED */
-#define HAS_MPI_COMM_TYPE_SHARED 1
+/* #undef HAS_MPI_COMM_TYPE_SHARED */
 
 /* Open MPI names for hw types */
 /* #undef HAS_OMPI_HWSPLITTYPES */
@@ -31,40 +31,40 @@
 #define HAVE_DLFCN_H 1
 
 /* Define to 1 if you have the 'getcpu' function. */
-/* #undef HAVE_GETCPU */
+#define HAVE_GETCPU 1
 
 /* Defined if HIP can be used */
 /* #undef HAVE_HIP */
 
 /* Define if the hwloc library can be used */
-/* #undef HAVE_HWLOC */
+#define HAVE_HWLOC 1
 
 /* Define to 1 if you have the <hwloc.h> header file. */
-/* #undef HAVE_HWLOC_H */
+#define HAVE_HWLOC_H 1
 
 /* Define to 1 if you have the <inttypes.h> header file. */
 #define HAVE_INTTYPES_H 1
 
 /* Define to 1 if you have the <mpi.h> header file. */
-#define HAVE_MPI_H 1
+/* #undef HAVE_MPI_H */
 
 /* Define to 1 if you have the 'MPI_Info_get_string' function. */
-#define HAVE_MPI_INFO_GET_STRING 1
+/* #undef HAVE_MPI_INFO_GET_STRING */
 
 /* Define to 1 if you have the 'MPI_T_event_get_info' function. */
-#define HAVE_MPI_T_EVENT_GET_INFO 1
+/* #undef HAVE_MPI_T_EVENT_GET_INFO */
 
 /* Define to 1 if you have the 'MPI_T_event_get_num' function. */
-#define HAVE_MPI_T_EVENT_GET_NUM 1
+/* #undef HAVE_MPI_T_EVENT_GET_NUM */
 
 /* Define if /proc/cpuinfo is readable */
-/* #undef HAVE_PROC_CPUINFO */
+#define HAVE_PROC_CPUINFO 1
 
 /* Define to 1 if you have the 'sched_getaffinity' function. */
-/* #undef HAVE_SCHED_GETAFFINITY */
+#define HAVE_SCHED_GETAFFINITY 1
 
 /* Define to 1 if you have the 'sched_getcpu' function. */
-/* #undef HAVE_SCHED_GETCPU */
+#define HAVE_SCHED_GETCPU 1
 
 /* Define to 1 if you have the <stdint.h> header file. */
 #define HAVE_STDINT_H 1
@@ -85,7 +85,7 @@
 /* #undef HAVE_SYCL */
 
 /* Define to 1 if you have the 'sysctlbyname' function. */
-#define HAVE_SYSCTLBYNAME 1
+/* #undef HAVE_SYSCTLBYNAME */
 
 /* Define to 1 if you have the <sys/stat.h> header file. */
 #define HAVE_SYS_STAT_H 1
