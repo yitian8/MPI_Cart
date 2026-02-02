@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(smptest C)
+
+# 1. Setup MPI
+find_package(MPI REQUIRED)
+
+# ==========================================
+# Build the Main Executable
+# ==========================================
+add_executable(pingpong pingpong.c)
+
+add_executable(vectest vectest.c)
+
+target_link_libraries(pingpong PRIVATE
+    benv_support
+    MPI::MPI_C
+)
+
+target_link_libraries(vectest PRIVATE
+    benv_support
+    MPI::MPI_C
+)

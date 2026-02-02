@@ -196,8 +196,7 @@ int BENV_HwdescGetDescFromMPI(MPI_Comm comm, hwdescCtx_t **hwc)
 	    hwdesc[hwlevel].idx        = 0; /* Only comm at this level */
 	    hwdesc[hwlevel].leaders    = 0; /* No parent so no leaders array */
 	    hwdesc[hwlevel].allsizeone = 0;
-	}
-	else {
+	} else {
 	    BENVi_FindLeadersInSplit(hwdesc[hwlevel-1].comm,
 				     hwdesc[hwlevel].comm, &hwdesc[hwlevel]);
 	    CDBGV(GETDESC,DETAIL,"leaders for level %d\n", hwlevel);
@@ -221,8 +220,8 @@ int BENV_HwdescGetDescFromMPI(MPI_Comm comm, hwdescCtx_t **hwc)
     hwcnew->hwlevel = hwlevel;
     /* MPIX_Comm_split_unguided may use different methods. */
     if (MPIX_Comm_split_method()) {
-	/* This is only defined if split_unguided succeeded */
-	hwcnew->source  = strdup(MPIX_Comm_split_method());
+        /* This is only defined if split_unguided succeeded */
+        hwcnew->source  = strdup(MPIX_Comm_split_method());
     }
     *hwc = hwcnew;
 
@@ -347,37 +346,39 @@ int BENV_HwdescGetDescFromPolicy(MPI_Comm comm, const char *policy,
     hwdesc[0].allsizeone = 0;
 
     loc = 0;
+    // Set the default block size to (number of processes) / (number of nodes)
     defblock = np/nobjs[0];
     for (nl=0; nl<nnobj && policy[loc]; nl++) {
-	int bs, rc, objidx, rankinobj;
+        int bs, rc, objidx, rankinobj;
 
-	CDBGV(GETDESC,DETAIL,"nl=%d, policy[%d] = %s\n", nl, loc, &policy[loc]);
-	bs = BENVi_GetBlocksizeFromString(policy, &loc, defblock);
-	if (bs <= 0) {
-	    fprintf(stderr, "breaking from GetBlocksize %s = %d\n",
-		    &policy[loc], bs);
-	    break;
-	}
-	if (policy[loc] == ':') loc++;
-	CDBGV(GETDESC,DETAIL,"Distribute across %d objects\n", nobjs[nl]);
-	rc = BENVi_DistribRankByPolicy(np, rank, nobjs[nl], bs,
-				       &objidx, &rankinobj, &np);
-	if (rc != 0) {
-	    fprintf(stderr, "breaking from DistribRankByPolicy\n");
-	    break;
-	}
-	MPI_Comm_split(hwdesc[nl].comm, objidx, rankinobj, &hwdesc[nl+1].comm);
-	hwdesc[nl+1].nDistinct  = nobjs[nl];
-	hwdesc[nl+1].idx        = objidx;
-	hwdesc[nl+1].leaders    = 0;
-	hwdesc[nl+1].allsizeone = 0;
-	/* Special case: if there are only 3 objects, skip NUMA */
-	if (nl == nnobj-1 && nnobj == 3)
-	    hwdesc[nl+1].descstr    = strdup(hwdescstr[nl+1]);
-	else
-	    hwdesc[nl+1].descstr    = strdup(hwdescstr[nl]);
-	BENVi_FindLeadersInSplit(hwdesc[nl].comm, hwdesc[nl+1].comm,
-				 &hwdesc[nl+1]);
+        CDBGV(GETDESC,DETAIL,"nl=%d, policy[%d] = %s\n", nl, loc, &policy[loc]);
+        //bs stores block size
+        bs = BENVi_GetBlocksizeFromString(policy, &loc, defblock);
+        if (bs <= 0) {
+            fprintf(stderr, "breaking from GetBlocksize %s = %d\n",
+                &policy[loc], bs);
+            break;
+        }
+        if (policy[loc] == ':') loc++;
+        CDBGV(GETDESC,DETAIL,"Distribute across %d objects\n", nobjs[nl]);
+        rc = BENVi_DistribRankByPolicy(np, rank, nobjs[nl], bs,
+                        &objidx, &rankinobj, &np);
+        if (rc != 0) {
+            fprintf(stderr, "breaking from DistribRankByPolicy\n");
+            break;
+        }
+        MPI_Comm_split(hwdesc[nl].comm, objidx, rankinobj, &hwdesc[nl+1].comm);
+        hwdesc[nl+1].nDistinct  = nobjs[nl];
+        hwdesc[nl+1].idx        = objidx;
+        hwdesc[nl+1].leaders    = 0;
+        hwdesc[nl+1].allsizeone = 0;
+        /* Special case: if there are only 3 objects, skip NUMA */
+        if (nl == nnobj-1 && nnobj == 3)
+            hwdesc[nl+1].descstr    = strdup(hwdescstr[nl+1]);
+        else
+            hwdesc[nl+1].descstr    = strdup(hwdescstr[nl]);
+        BENVi_FindLeadersInSplit(hwdesc[nl].comm, hwdesc[nl+1].comm,
+                    &hwdesc[nl+1]);
     }
 
     hwcnew->hwlevel = nl+1;
@@ -508,40 +509,38 @@ int BENV_HwdescGetDescGeneral(MPI_Comm comm, int flags, hwdescParms_t *parms,
     CDBGV(GETDESC,BASIC,"Starting GetDescGeneral with flags %d\n", flags);
     CDBGV(GETDESC,ALL,"About to check policy %s\n", parms->policy ? parms->policy : "No policy");
     if (flags & BENV_HWDESC_USE_DEBUG) {
-	int hasval = 0;
-	/* Special case. Only use debug if flags == DEBUG or
-	   environment variable says use debug. This allows for
-	   debug to be an option that is normally skipped, but can
-	   be enabled by setting the environment variable */
-	if (flags != BENV_HWDESC_USE_DEBUG) {
-	    /* Check for BENV_HWDESC_GET_DEBUG */
-	    printf("Checking for debug. forcedebug=%d\n", parms->forcedebug);
-	    hasval = 0;
-	    BENV_DebugFromEnv("HWDESC_GET", 0, &hasval);
-	    if (parms->forcedebug)
-		hasval = 1;
-	}
-	else {
-	    /* flags == BENV_HWDESC_USE_DEBUG */
-	    hasval = 1;
-	}
-	if (hasval) {
-	    rc = BENV_HwdescGetDescFromDebug(comm, parms->nnobj, parms->nobjs,
-					     &hwcnew);
-	}
+        int hasval = 0;
+        /* Special case. Only use debug if flags == DEBUG or
+        environment variable says use debug. This allows for
+        debug to be an option that is normally skipped, but can
+        be enabled by setting the environment variable */
+        if (flags != BENV_HWDESC_USE_DEBUG) {
+            /* Check for BENV_HWDESC_GET_DEBUG */
+            printf("Checking for debug. forcedebug=%d\n", parms->forcedebug);
+            hasval = 0;
+            BENV_DebugFromEnv("HWDESC_GET", 0, &hasval);
+            if (parms->forcedebug) hasval = 1;
+        } else {
+            /* flags == BENV_HWDESC_USE_DEBUG */
+            hasval = 1;
+        }
+        if (hasval) {
+            rc = BENV_HwdescGetDescFromDebug(comm, parms->nnobj, parms->nobjs,
+                            &hwcnew);
+        }
     }
     if (!hwcnew && parms->policy && (flags & BENV_HWDESC_USE_POLICY)) {
-	int np, rank;
-	MPI_Comm_size(comm, &np);
-	MPI_Comm_rank(comm, &rank);
-	if (parms->nobjs[1] < 1) parms->nobjs[1] = 1; /* TEMP FOR DEBUGGING */
-	CDBGV(GETDESC,BASIC,"Check for hw by policy %s with objs (%d,%d)\n", parms->policy, parms->nobjs[0], parms->nobjs[1]);
-	rc = BENV_HwdescGetDescFromPolicy(comm, parms->policy, np, rank,
-					  parms->nnobj, parms->nobjs, &hwcnew);
+        int np, rank;
+        MPI_Comm_size(comm, &np);
+        MPI_Comm_rank(comm, &rank);
+        if (parms->nobjs[1] < 1) parms->nobjs[1] = 1; /* TEMP FOR DEBUGGING */
+	    CDBGV(GETDESC,BASIC,"Check for hw by policy %s with objs (%d,%d)\n", parms->policy, parms->nobjs[0], parms->nobjs[1]);
+        rc = BENV_HwdescGetDescFromPolicy(comm, parms->policy, np, rank,
+                        parms->nnobj, parms->nobjs, &hwcnew);
     }
     if (!hwcnew && (flags & BENV_HWDESC_USE_MPI4)) {
-	CDBG(GETDESC,BASIC,"Try to get hw from MPI");
-	rc = BENV_HwdescGetDescFromMPI(comm, &hwcnew);
+        CDBG(GETDESC,BASIC,"Try to get hw from MPI");
+        rc = BENV_HwdescGetDescFromMPI(comm, &hwcnew);
     }
     if (!hwcnew && (flags & BENV_HWDESC_USE_NODENAME)) {
 	/* Unimplemented */
@@ -1716,21 +1715,20 @@ int BENVi_DistribRankByPolicy(int np, int rank, int nobj,
     k = ((np-1)/blocksize - idx)/nobj;
     /* Number on object is (k-1)*bs + last block */
     if (k >= 0) {
-	int firstrank, lastrank;
-	npobj = (k)*blocksize;
-	/* Rank of first thread in the last block is
-	   (idx+(k-1))*blocksize. Rank of the last thread is the min of
-	   (idx+(k-1))*blocksize+blocksize-1,np) and the number in the
-	   block is the last */
-	firstrank = (idx + k*nobj)*blocksize;
-	lastrank  = firstrank + blocksize - 1;
-	if (lastrank >= np) lastrank = np - 1;
-	CDBGV(GETDESC,DETAIL,"rank = %d, firstrank = %d, lastrank = %d\n", rank, firstrank, lastrank);
-	npobj += lastrank - firstrank + 1;
-    }
-    else {
-	/* This is the case when there are no threads at all on an object */
-	npobj = 0;
+        int firstrank, lastrank;
+        npobj = (k)*blocksize;
+        /* Rank of first thread in the last block is
+        (idx+(k-1))*blocksize. Rank of the last thread is the min of
+        (idx+(k-1))*blocksize+blocksize-1,np) and the number in the
+        block is the last */
+        firstrank = (idx + k*nobj)*blocksize;
+        lastrank  = firstrank + blocksize - 1;
+        if (lastrank >= np) lastrank = np - 1;
+        CDBGV(GETDESC,DETAIL,"rank = %d, firstrank = %d, lastrank = %d\n", rank, firstrank, lastrank);
+        npobj += lastrank - firstrank + 1;
+    } else {
+        /* This is the case when there are no threads at all on an object */
+        npobj = 0;
     }
 
     *objidx = idx;
@@ -1755,25 +1753,23 @@ int BENVi_GetBlocksizeFromString(const char *policy, int *loc, int defblock)
     if (policy[l] == 'B') {
 	l++;
 	block = defblock;
-    }
-    else if (policy[l] == 'C') {
-	l++;
-	if (policy[l] == '(') {
-	    block = 0;
-	    l++;
-	    while (isdigit(policy[l])) {
-		block = block * 10 + policy[l]-'0';
-		l++;
+    } else if (policy[l] == 'C') {
+        l++;
+        if (policy[l] == '(') {
+            block = 0;
+            l++;
+            while (isdigit(policy[l])) {
+            block = block * 10 + policy[l]-'0';
+            l++;
+            }
+            if (policy[l] != ')') {
+            return -1;
+            }
+            else
+            l++;
+	    } else {
+	        block = 1;
 	    }
-	    if (policy[l] != ')') {
-		return -1;
-	    }
-	    else
-		l++;
-	}
-	else {
-	    block = 1;
-	}
     }
     else {
 	return -1;
@@ -2310,14 +2306,14 @@ int BENVi_GetCommName(MPI_Comm comm, const char *defname, const char **cname)
     ccname = (char *)malloc(MPI_MAX_OBJECT_NAME+1);
     MPI_Comm_get_name(comm, ccname, &ccnameLen);
     if (ccnameLen > 0) {
-	/* Create a shortened copy */
-	char *scname;
-	scname = (char *)malloc(ccnameLen+1);
-	strncpy(scname, ccname, ccnameLen+1);
-	*cname = (const char *)scname;
+        /* Create a shortened copy */
+        char *scname;
+        scname = (char *)malloc(ccnameLen+1);
+        strncpy(scname, ccname, ccnameLen+1);
+        *cname = (const char *)scname;
     }
     else {
-	*cname = strdup(defname);
+	    *cname = strdup(defname);
     }
     free(ccname);
     return 0;

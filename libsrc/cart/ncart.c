@@ -131,18 +131,18 @@ int MPIX_Nodecart_create(MPI_Comm comm_old, int ndims, const int dims[],
     /* Get the node hierarchy from the communicator, or if not available,
        create it and attach it as an attribute */
     if (hwinfoKeyval != MPI_KEYVAL_INVALID) {
-	int        flag;
-	hwinfo_t   *hwinfo;
-	MPI_Comm_get_attr(comm_old, hwinfoKeyval, &hwinfo, &flag);
-	if (flag) {
-	    hwdesc      = hwinfo->hwdesc;
-	    nlevels     = hwinfo->nlevels;
-	}
+        int        flag;
+        hwinfo_t   *hwinfo;
+        MPI_Comm_get_attr(comm_old, hwinfoKeyval, &hwinfo, &flag);
+        if (flag) {
+            hwdesc      = hwinfo->hwdesc;
+            nlevels     = hwinfo->nlevels;
+        }
     }
     else {
-	/* Create the hwinfo keyval. We'll set it in the step below */
-	MPI_Comm_create_keyval(MPI_COMM_NULL_COPY_FN, hwinfoDelFn,
-			       &hwinfoKeyval, NULL);
+        /* Create the hwinfo keyval. We'll set it in the step below */
+        MPI_Comm_create_keyval(MPI_COMM_NULL_COPY_FN, hwinfoDelFn,
+                    &hwinfoKeyval, NULL);
     }
     if (!hwdesc) {
 #if 0
@@ -154,13 +154,13 @@ int MPIX_Nodecart_create(MPI_Comm comm_old, int ndims, const int dims[],
 	hwinfo->nlevels = depth;
         nlevels         = depth;
 #else
-	hwdescCtx_t *hwc;
-	BENV_HwdescGetDescGeneral(comm_old, BENV_HWDESC_USE_ALL, 0, &hwc);
-	nlevels         = hwc->hwlevel;
+        hwdescCtx_t *hwc;
+        BENV_HwdescGetDescGeneral(comm_old, BENV_HWDESC_USE_ALL, 0, &hwc);
+        nlevels         = hwc->hwlevel;
 #endif
-	CDBG(NODECART,ALL,"About to save hwinfo on old comm");
-	MPI_Comm_set_attr(comm_old, hwinfoKeyval, hwc);
-	CDBG(NODECART,ALL,"...Done saving hwinfo on old comm");
+        CDBG(NODECART,ALL,"About to save hwinfo on old comm");
+        MPI_Comm_set_attr(comm_old, hwinfoKeyval, hwc);
+        CDBG(NODECART,ALL,"...Done saving hwinfo on old comm");
     }
 
     /* TODO: If reorder is false, just use existing order */
@@ -179,7 +179,7 @@ int MPIX_Nodecart_create(MPI_Comm comm_old, int ndims, const int dims[],
 
     /* Call the appropriate error handler if rc != MPI_SUCCESS */
     if (rc != MPI_SUCCESS) {
-	return rc;
+	    return rc;
     }
     CDBGV(NODECART,ALL,"topo info %p\n", carth);
 
@@ -248,7 +248,7 @@ int MPIX_Nodecart_create_from_hierarchy(MPI_Comm comm,
     levs = getLevelSizes(hwdesc, nlevels);
     /* Check for uniformity across processes and for nsizes > 0 */
     if (checkConsistentLevels(comm, levs) != MPI_SUCCESS) {
-	return MPI_ERR_OTHER;
+	    return MPI_ERR_OTHER;
     }
 
     carth     = (cartHierarchy *)malloc(sizeof(cartHierarchy));
@@ -257,25 +257,27 @@ int MPIX_Nodecart_create_from_hierarchy(MPI_Comm comm,
     carth->ndims   = ndims;
     for (i=0; i<ndims; i++) olddims[i] = 1;
     for (lev=0; lev<levs->nlevs; lev++) {
-	for (i=0; i<ndims; i++) carth->cl[lev].dims[i] = 0;
-	/* Factor the size, pick a "nice" decomposition */
-	/* FIXME: Do not rely on Dims_create (but also allow it) */
-	MPI_Dims_create(levs->nobj[lev], ndims, carth->cl[lev].dims);
-	CDBGV(NODECART,BASIC,"\tLevel %d: decomp from (%d) to (%d,%d)\n",
-		    lev, levs->nobj[lev], carth->cl[lev].dims[0],
-		    carth->cl[lev].dims[1]);
+        for (i=0; i<ndims; i++) {
+            carth->cl[lev].dims[i] = 0;
+        }
+        /* Factor the size, pick a "nice" decomposition */
+        /* FIXME: Do not rely on Dims_create (but also allow it) */
+        MPI_Dims_create(levs->nobj[lev], ndims, carth->cl[lev].dims);
+        CDBGV(NODECART,BASIC,"\tLevel %d: decomp from (%d) to (%d,%d)\n",
+                lev, levs->nobj[lev], carth->cl[lev].dims[0],
+                carth->cl[lev].dims[1]);
 
-	/* Reorder dimensions to approximate balance */
-	pickOrder(ndims, 0, olddims, carth->cl[lev].dims);
-	for (i=0; i<ndims; i++) olddims[i] *= carth->cl[lev].dims[i];
+        /* Reorder dimensions to approximate balance */
+        pickOrder(ndims, 0, olddims, carth->cl[lev].dims);
+        for (i=0; i<ndims; i++) olddims[i] *= carth->cl[lev].dims[i];
 
-	/* Determine the coords of this process in the Cartesian grid
-	   at this level */
-	BENVi_RankToCoords(ndims, carth->cl[lev].dims, levs->objidx[lev],
-			   BENV_ORDER_C, carth->cl[lev].coords);
-	CDBGV(NODECART,BASIC,"\tLevel %d\tComputed (%d,%d) in (%d,%d)\n",
-		 lev, carth->cl[lev].coords[0], carth->cl[lev].coords[1],
-		 carth->cl[lev].dims[0], carth->cl[lev].dims[1]);
+        /* Determine the coords of this process in the Cartesian grid
+        at this level */
+        BENVi_RankToCoords(ndims, carth->cl[lev].dims, levs->objidx[lev],
+                BENV_ORDER_C, carth->cl[lev].coords);
+        CDBGV(NODECART,BASIC,"\tLevel %d\tComputed (%d,%d) in (%d,%d)\n",
+            lev, carth->cl[lev].coords[0], carth->cl[lev].coords[1],
+            carth->cl[lev].dims[0], carth->cl[lev].dims[1]);
     }
     /* Combine dimensions and coordinates across the levels to get the
        overall representation */
@@ -284,25 +286,23 @@ int MPIX_Nodecart_create_from_hierarchy(MPI_Comm comm,
        factors, and extract values to match.  See the implementation
        of MPI_Dims_create (at least my implementation for mpich) */
     for (i=0; i<ndims; i++) {
-	olddims[i]    = carth->cl[0].dims[i];
-	cartcoords[i] = carth->cl[0].coords[i];
+        olddims[i]    = carth->cl[0].dims[i];
+        cartcoords[i] = carth->cl[0].coords[i];
     }
     for (lev=1; lev<levs->nlevs; lev++) {
-	for (i=0; i<ndims; i++) {
-	    olddims[i] *= carth->cl[lev].dims[i];
-	    cartcoords[i] = carth->cl[lev].coords[i] +
-		carth->cl[lev].dims[i] * cartcoords[i];
-	}
+        for (i=0; i<ndims; i++) {
+            olddims[i] *= carth->cl[lev].dims[i];
+            cartcoords[i] = carth->cl[lev].coords[i] + carth->cl[lev].dims[i] * cartcoords[i];
+        }
     }
     /* Convert coords into an overall rank */
     /* DIFFERENCE: Forces order == MPI_ORDER_C. But only use picks this
        order */
     BENVi_CoordsToRank(ndims, olddims, cartcoords, BENV_ORDER_C, newrank);
     if (carth_ptr) {
-	*carth_ptr = carth;
-    }
-    else {
-	free(carth);
+	    *carth_ptr = carth;
+    } else {
+	    free(carth);
     }
     freeLevelSizes(levs);
 
@@ -343,27 +343,27 @@ PRIVATE int pickOrder(int ndims, int startidx, const int olddims[], int dims[])
        used */
     curscore = dimsBalance(ndims, olddims, dims);
     if (startidx == ndims-1) {
-	return curscore;
+	    return curscore;
     }
     /* Else, recurse by considering all permutations starting at
        startidx */
 
     for (i=startidx; i<ndims; i++) {
-	int k, kk;
-	/* Pick dimension i as the leading dimension. Compute the
-	   score for all permutations on the remaining dimensions */
-	for (k=0; k<ndims; k++) tmpdims[k] = dims[k];
-	/* swap with location i */
-	kk = tmpdims[startidx];
-	tmpdims[startidx] = tmpdims[i];
-	tmpdims[i] = kk;
+        int k, kk;
+        /* Pick dimension i as the leading dimension. Compute the
+        score for all permutations on the remaining dimensions */
+        for (k=0; k<ndims; k++) tmpdims[k] = dims[k];
+        /* swap with location i */
+        kk = tmpdims[startidx];
+        tmpdims[startidx] = tmpdims[i];
+        tmpdims[i] = kk;
 
-	s = pickOrder(ndims, startidx+1, olddims, tmpdims);
-	if (s < curscore) {
-	    curscore = s;
-	    for (k=startidx; k<ndims; k++)
-		dims[k] = tmpdims[k];
-	}
+        s = pickOrder(ndims, startidx+1, olddims, tmpdims);
+        if (s < curscore) {
+            curscore = s;
+            for (k=startidx; k<ndims; k++)
+            dims[k] = tmpdims[k];
+        }
     }
     return curscore;
 }
@@ -407,7 +407,7 @@ static lev_t *getLevelSizes(const hwdesc_t hw[], int nlevels)
     /* First, find the number of levels with more than one member. */
     nsizes = 0;
     for (lev=0; lev<nlevels; lev++) {
-	if (hw[lev].nDistinct == 1) continue;
+	    if (hw[lev].nDistinct == 1) continue;
         nsizes++;
     }
     /* Second, if the bottom level has communicators with more than one
@@ -422,10 +422,10 @@ static lev_t *getLevelSizes(const hwdesc_t hw[], int nlevels)
 
     k = 0;
     for (lev=0; lev<nlevels; lev++) {
-	if (hw[lev].nDistinct == 1) continue;
+        if (hw[lev].nDistinct == 1) continue;
         levptr->nobj[k]   = hw[lev].nDistinct;
         levptr->objidx[k] = hw[lev].idx;
-	k++;
+        k++;
     }
     if (np > 1) {
         levptr->nobj[k] = np;

@@ -1,0 +1,40 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(benv_lib C)
+
+# 1. Setup MPI
+find_package(MPI REQUIRED)
+
+# ==========================================
+# Define Paths
+# ==========================================
+set(ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
+set(LIBSRC_DIR "${ROOT_DIR}/libsrc")
+set(INCLUDE_DIR "${ROOT_DIR}/include")
+
+# ==========================================
+# Build the 'libsrc' Library (excluding tests)
+# ==========================================
+
+# 1. Find ALL .c files in libsrc and subdirectories recursively
+file(GLOB_RECURSE LIBSRC_SOURCES "${LIBSRC_DIR}/*.c")
+
+# 2. Exclude any file path that contains "/tests/"
+# This prevents compiling files like libsrc/cart/tests/ncarttest.c
+list(FILTER LIBSRC_SOURCES EXCLUDE REGEX "/tests/")
+
+# 3. Create the static library
+add_library(benv_support STATIC ${LIBSRC_SOURCES})
+
+# 4. Add include paths
+target_include_directories(benv_support PUBLIC
+    ${MPI_C_INCLUDE_DIRS}
+    ${INCLUDE_DIR}
+    ${LIBSRC_DIR}
+    # Add specific subdirectories so headers (like cartimpl.h) are found
+    ${LIBSRC_DIR}/cart
+    ${LIBSRC_DIR}/hwdesc
+    ${LIBSRC_DIR}/timearray
+    ${LIBSRC_DIR}/topometrics
+    ${LIBSRC_DIR}/util
+)

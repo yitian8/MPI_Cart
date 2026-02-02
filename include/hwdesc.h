@@ -48,7 +48,7 @@ typedef struct {
 	corerel;
 } hwdescNodeIdx_t;
 
-/* To Do: Consider using hwdescNode_t in the hwdesc_t, or generalize
+/* ToDo: Consider using hwdescNode_t in the hwdesc_t, or generalize
    hwdescNodeKind */
 
 typedef struct {

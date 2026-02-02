@@ -62,9 +62,9 @@ int main(int argc, char *argv[])
     }
 
     /* Temp: For testing on laptop, use debug option to set the node size */
-    if (debug) {
-	BENV_NodeSetHWForDebug(wsize);
-    }
+    // if (debug) {
+	// 	BENV_NodeSetHWForDebug(wsize);
+    // }
 
     /* Get the hw description */
     BENV_HwdescGetLocal(MPI_COMM_WORLD, hwdesc, MAX_HW_DEPTH, &hwdepth);
@@ -84,7 +84,7 @@ int main(int argc, char *argv[])
     }
 
     /* Print the hw hierarchy */
-    BENV_HwdescPrintAll(stdout, MPI_COMM_WORLD, hwdesc, hwdepth, 0);
+    BENV_HwdescPrintAll(stdout, MPI_COMM_WORLD, hwdesc, hwdepth);
 
     /* Test the nodecart routines and compare them with the default MPI
        implementation behavior */

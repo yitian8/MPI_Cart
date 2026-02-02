@@ -1,1 +1,12 @@
-# dummy
+halo-p2p.o: halo-p2p.c /usr/include/stdc-predef.h \
+ /usr/lib/x86_64-linux-gnu/openmpi/include/mpi.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+ /usr/lib/x86_64-linux-gnu/openmpi/include/mpi_portable_platform.h \
+ ../../../include/meshsup.h ../../../include/decomp.h stencil.h
+/usr/include/stdc-predef.h:
+/usr/lib/x86_64-linux-gnu/openmpi/include/mpi.h:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
+/usr/lib/x86_64-linux-gnu/openmpi/include/mpi_portable_platform.h:
+../../../include/meshsup.h:
+../../../include/decomp.h:
+stencil.h:

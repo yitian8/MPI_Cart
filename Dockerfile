@@ -1,5 +1,5 @@
 # Use the latest LTS Ubuntu as base image
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 # Prevent interactive prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive

@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(MPIX)
+
+# find_program(MPICC_PATH mpicc)
+# if(MPICC_PATH)
+#     set(CMAKE_C_COMPILER ${MPICC_PATH})
+# else()
+#     message(FATAL_ERROR "mpicc not found!")
+# endif()
+
+# set(CMAKE_C_COMPILER mpicc)
+
+find_package(PkgConfig REQUIRED)
+find_package(MPI REQUIRED)
+pkg_check_modules(HWLOC REQUIRED hwloc)
+
+add_subdirectory(libsrc)
+add_subdirectory(src/dttest)
+add_subdirectory(src/hwinfo)
+add_subdirectory(src/iotest)
+add_subdirectory(src/mpiexamples)
+add_subdirectory(src/mpivars)
+add_subdirectory(src/pingpong)
+add_subdirectory(src/smptest)
+add_subdirectory(src/stress)
+

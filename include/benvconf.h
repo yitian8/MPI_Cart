@@ -19,10 +19,10 @@
 /* #undef HAS_MPI_COMM_TYPE_HW_UNGUIDED */
 
 /* Has MPI_COMM_TYPE_SHARED */
-/* #undef HAS_MPI_COMM_TYPE_SHARED */
+#define HAS_MPI_COMM_TYPE_SHARED 1
 
 /* Open MPI names for hw types */
-/* #undef HAS_OMPI_HWSPLITTYPES */
+#define HAS_OMPI_HWSPLITTYPES 1
 
 /* Defined if CUDA can be used */
 /* #undef HAVE_CUDA */
@@ -46,7 +46,7 @@
 #define HAVE_INTTYPES_H 1
 
 /* Define to 1 if you have the <mpi.h> header file. */
-/* #undef HAVE_MPI_H */
+#define HAVE_MPI_H 1
 
 /* Define to 1 if you have the 'MPI_Info_get_string' function. */
 /* #undef HAVE_MPI_INFO_GET_STRING */

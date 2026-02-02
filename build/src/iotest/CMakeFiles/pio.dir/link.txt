@@ -1,0 +1,1 @@
+/usr/bin/gcc CMakeFiles/pio.dir/pio.c.o -o pio  -Wl,-rpath,/usr/lib/x86_64-linux-gnu/openmpi/lib ../../libsrc/libbenv_support.a -lhwloc /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so 

@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(smptest C)
+
+# 1. Setup MPI
+find_package(MPI REQUIRED)
+
+# ==========================================
+# Build the Main Executable
+# ==========================================
+add_executable(ctestinput ctestinput.c)
+
+add_executable(meshio meshio.c)
+
+target_link_libraries(ctestinput PRIVATE
+    benv_support
+    MPI::MPI_C
+)
+
+target_link_libraries(meshio PRIVATE 
+    benv_support MPI::MPI_C
+)
