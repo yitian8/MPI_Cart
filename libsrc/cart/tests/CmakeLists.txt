@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.10)
+
+# 1. Setup MPI
+find_package(MPI REQUIRED)
+
+# ==========================================
+# Build the Main Executable
+# ==========================================
+# add_executable(ncarttest ncarttest.c)
+
+add_executable(distdimstst distdimstst.c)
+
+# target_link_libraries(ncarttest PRIVATE
+#     benv_support
+#     MPI::MPI_C
+# )
+
+target_link_libraries(distdimstst PRIVATE 
+    benv_support 
+    MPI::MPI_C
+    ${HWLOC_LIBRARIES}
+)

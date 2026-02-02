@@ -1,1 +1,0 @@
-/usr/bin/gcc CMakeFiles/mpivars.dir/mpivars.c.o -o mpivars  -Wl,-rpath,/usr/lib/x86_64-linux-gnu/openmpi/lib ../../libsrc/libbenv_support.a /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so 

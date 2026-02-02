@@ -1,1 +1,0 @@
-/usr/bin/gcc CMakeFiles/hwinfo.dir/hwinfo.c.o -o hwinfo  -Wl,-rpath,/usr/lib/x86_64-linux-gnu/openmpi/lib ../../libsrc/libbenv_support.a /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so 

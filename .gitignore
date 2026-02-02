@@ -1,0 +1,13 @@
+build
+**/*.am
+**/*.in
+.devcontainer
+autom4te.cache
+confdb
+**/Makefile
+man
+build-aux
+**/config*
+configure
+configure.ac
+

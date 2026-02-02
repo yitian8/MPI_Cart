@@ -2,6 +2,10 @@ cmake_minimum_required(VERSION 3.10)
 
 project(benv_lib C)
 
+add_subdirectory(cart/tests)
+add_subdirectory(hwdesc/tests)
+add_subdirectory(util/tests)
+
 # 1. Setup MPI
 find_package(MPI REQUIRED)
 

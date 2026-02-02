@@ -1,1 +1,0 @@
-/usr/bin/gcc CMakeFiles/netstress.dir/netstress.c.o -o netstress  -Wl,-rpath,/usr/lib/x86_64-linux-gnu/openmpi/lib ../../libsrc/libbenv_support.a /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so 

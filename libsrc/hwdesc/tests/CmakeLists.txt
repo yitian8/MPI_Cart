@@ -1,0 +1,51 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(smptest C)
+
+# 1. Setup MPI
+find_package(MPI REQUIRED)
+
+# ==========================================
+# Build the Main Executable
+# ==========================================
+add_executable(hwdebug hwdebug.c)
+add_executable(hwprint hwprint.c)
+add_executable(ninfo ninfo.c)
+add_executable(nodectest nodectest.c)
+add_executable(scheddecode scheddecode.c)
+add_executable(tpolicy tpolicy.c)
+
+
+target_link_libraries(hwdebug PRIVATE
+    benv_support
+    MPI::MPI_C
+)
+
+target_link_libraries(hwprint PRIVATE 
+    benv_support 
+    MPI::MPI_C
+)
+
+target_link_libraries(ninfo PRIVATE 
+    benv_support 
+    MPI::MPI_C
+    ${HWLOC_LIBRARIES}
+)
+
+target_link_libraries(nodectest PRIVATE 
+    benv_support 
+    MPI::MPI_C
+    ${HWLOC_LIBRARIES}
+)
+
+target_link_libraries(scheddecode PRIVATE 
+    benv_support 
+    MPI::MPI_C
+    ${HWLOC_LIBRARIES}
+)
+
+target_link_libraries(tpolicy PRIVATE 
+    benv_support 
+    MPI::MPI_C
+    ${HWLOC_LIBRARIES}
+)
